@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Importar contactos — Plago CRM</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #0a0a0a; color: #e5e5e5; padding: 2rem; }
+    h1 { color: #ff3333; font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .subtitle { color: #888; font-size: 0.85rem; margin-bottom: 1rem; }
+    #status { margin: 1rem 0; padding: 1rem; background: #111; border: 1px solid #333; border-radius: 8px; min-height: 80px; font-family: monospace; font-size: 0.85rem; white-space: pre-wrap; overflow-y: auto; max-height: 400px; }
+    button { background: #ff3333; color: #fff; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 600; margin-right: 0.5rem; }
+    button:hover { background: #cc2a2a; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.secondary { background: #333; }
+    button.secondary:hover { background: #444; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 1rem 0; }
+    .stat { background: #111; border: 1px solid #333; border-radius: 8px; padding: 1rem; text-align: center; }
+    .stat .num { font-size: 1.5rem; font-weight: 900; }
+    .stat .label { font-size: 0.7rem; color: #888; text-transform: uppercase; }
+    .green { color: #22c55e; }
+    .yellow { color: #eab308; }
+    .red { color: #ef4444; }
+    .blue { color: #3b82f6; }
+  </style>
+</head>
+<body>
+  <h1>Importar 240 contactos nuevos</h1>
+  <p class="subtitle">Scraping results — Evita duplicados por email</p>
+
+  <div id="loginSection" style="margin:2rem 0;padding:2rem;background:#111;border:1px solid #333;border-radius:8px;text-align:center;">
+    <p style="margin-bottom:1rem;">Inicia sesión con Google para importar contactos</p>
+    <button onclick="loginGoogle()" style="background:#4285f4;font-size:1.1rem;padding:1rem 2rem;">
+      🔐 Iniciar sesión con Google
+    </button>
+    <p id="userEmail" style="margin-top:1rem;color:#888;font-size:0.85rem;"></p>
+  </div>
+
+  <div id="importSection" style="display:none;">
+    <div class="stats">
+      <div class="stat"><div class="num blue" id="totalJson">240</div><div class="label">En JSON</div></div>
+      <div class="stat"><div class="num green" id="nuevos">—</div><div class="label">Nuevos</div></div>
+      <div class="stat"><div class="num yellow" id="duplicados">—</div><div class="label">Duplicados</div></div>
+      <div class="stat"><div class="num red" id="errores">0</div><div class="label">Errores</div></div>
+    </div>
+
+    <button id="runBtn" onclick="runImport()">Importar contactos</button>
+    <div id="status">Listo para importar</div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, getDocs, addDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBsVh8N3mRpJlPqgJy7z76GfQHnQVgFv94",
+      authDomain: "plagocorpco.firebaseapp.com",
+      projectId: "plagocorpco",
+      storageBucket: "plagocorpco.firebasestorage.app",
+      messagingSenderId: "657138235229",
+      appId: "1:657138235229:web:525903038805c128f688c0",
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    // Login con Google
+    window.loginGoogle = async function() {
+      try {
+        const provider = new GoogleAuthProvider();
+        const result = await signInWithPopup(auth, provider);
+        const email = result.user.email;
+        document.getElementById('userEmail').textContent = `✅ Conectado como: ${email}`;
+        document.getElementById('loginSection').innerHTML = `<p style="color:#22c55e;">✅ Conectado como: <strong>${email}</strong></p>`;
+        document.getElementById('importSection').style.display = 'block';
+      } catch (err) {
+        alert('Error al iniciar sesión: ' + err.message);
+      }
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById('loginSection').innerHTML = `<p style="color:#22c55e;">✅ Conectado como: <strong>${user.email}</strong></p>`;
+        document.getElementById('importSection').style.display = 'block';
+      }
+    });
+
+    const NEW_CONTACTS = [{"description":"","email":"contabilidad@bpr.com.co","name":"BIOPLAZA RETAIL S.A.S","phone":"","whatsapp":"3114808258"},{"description":"","email":"uniskysas@gmail.com","name":"UNISKY SOLUCIONES SAS","phone":"","whatsapp":"3108841231"},{"description":"","email":"consultasjuridicas@protecdata.com.co","name":"PROTECDATA COLOMBIA SAS","phone":"","whatsapp":"3027897192"},{"description":"","email":"jaimerodriguezbog@gmail.com","name":"JAIME ENRIQUE RODRIGUEZ CARDONA","phone":"","whatsapp":"3174315328"},{"description":"","email":"andres.ocana@beraten.com.co","name":"BERATEN SAS","phone":"","whatsapp":"3166996933"},{"description":"","email":"gerencia@kpigroupco.com","name":"KPI COLOMBIA S.A.S","phone":"","whatsapp":"3108038318"},{"description":"","email":"sebastian@tutoque.co","name":"TUTOQUE SAS. BIC","phone":"","whatsapp":"3024494191"},{"description":"","email":"facturas.co@bentoint.com","name":"BENEFICIO TOTAL S A S","phone":"","whatsapp":"3138140196"},{"description":"","email":"dmoreno@independence.com.co","name":"INDEPENDENCE DRILLING S A","phone":"","whatsapp":"3114435864"},{"description":"","email":"info@aborigenit.com","name":"ABORIGEN IT S.A.S","phone":"","whatsapp":"3003556946"},{"description":"","email":"contabilidad@lanz-w.com","name":"LANZ WORLD SAS","phone":"","whatsapp":"3002006781"},{"description":"","email":"info@ecotechnologies.co","name":"ECO TECHNOLOGIES SAS","phone":"","whatsapp":"3232224721"},{"description":"","email":"contacto@morphostudio.com.co","name":"CRE7TIVE","phone":"","whatsapp":"3115618668"},{"description":"","email":"dianapedraza1032@gmail.com","name":"DIANA YULIETH PEDRAZA","phone":"","whatsapp":"3125193503"},{"description":"","email":"andrezamora13@gmail.com","name":"FRIGORIFICO GUADALUPE S.A.S","phone":"","whatsapp":"3138171923"},{"description":"","email":"info@cerkya.com","name":"CERKYA","phone":"","whatsapp":"3133229643"},{"description":"","email":"notificacionesjudiciales@habitelhotels.com","name":"OPERADORA HABITEL S.A.S.","phone":"","whatsapp":"3124153114"},{"description":"","email":"hello@virtuallies.ai","name":"LEONARDO PINILLA","phone":"","whatsapp":"3018712206"},{"description":"","email":"bolsasecologicashs@gmail.com","name":"ARANGO CORTES JAEL ALEJANDRO","phone":"","whatsapp":"3232037511"},{"description":"","email":"gerencia@sportmarket.com.co","name":"SPORT MARKET S A S","phone":"","whatsapp":"3186452578"},{"description":"","email":"arqhns@arqhns.com","name":"ARQHNS S.A.S","phone":"","whatsapp":"3108592524"},{"description":"","email":"andres.gomez@kpital.co","name":"KPITAL NETWORKS SAS ESP","phone":"","whatsapp":"3023562668"},{"description":"","email":"info@acsolarsystems.com","name":"AC SYSTEMS SAS","phone":"","whatsapp":"3174299333"},{"description":"","email":"info@dimotex.com","name":"DIMOTEX LTDA","phone":"","whatsapp":"3188000067"},{"description":"","email":"tausch.contable@gmail.com","name":"COMERCIALIZADORA TAUSCH SAS","phone":"","whatsapp":"3156258454"},{"description":"","email":"guaiaadventure@gmail.com","name":"GUAIA ADVENTURE","phone":"","whatsapp":"3115679013"},{"description":"","email":"carolinayroesa@gmail.com","name":"PRACTICE AND STUDY LANGUAGE SCHOOL SAS","phone":"","whatsapp":"3132758528"},{"description":"","email":"pharmacycrsas@gmail.com","name":"PHARMACY C R SAS","phone":"","whatsapp":"3107993344"},{"description":"","email":"entrecharlascafe@gmail.com","name":"ERNESTO AVILIO ROJAS BETANCOURT","phone":"","whatsapp":"3103090618"},{"description":"","email":"gerencia@sorloni-agency.com","name":"EJE ESTRATEGICO SAS","phone":"","whatsapp":"3108060921"},{"description":"","email":"julieth.ceferino@segurosbolivar.com","name":"SERVICIOS BOLIVAR S.A.","phone":"","whatsapp":"3103179410"},{"description":"","email":"lore_g1893@hotmail.es","name":"COMERCIALIZADORA VALO GROUP SAS","phone":"","whatsapp":"3105625744"},{"description":"","email":"gerencia@inplasco.com","name":"INPLASCO SAS","phone":"","whatsapp":"3195524122"},{"description":"","email":"amarserancestral@gmail.com","name":"AMAR SER ANCESTRAL S.A.S","phone":"","whatsapp":"3152820111"},{"description":"","email":"wdingenieriaelectrica@hotmail.com","name":"WD INGENIERIA ELECTRICA Y AUTOMATIZACION SAS","phone":"","whatsapp":"3138107259"},{"description":"","email":"juanmahecha.dc@gmail.com","name":"BLIPK GO","phone":"","whatsapp":"3045538120"},{"description":"","email":"paramolabs.ia@gmail.com","name":"PARAMO LABS S.A.S","phone":"","whatsapp":"3153060853"},{"description":"","email":"seissentidoshb@gmail.com","name":"SSHB S.A.S","phone":"","whatsapp":"3168778242"},{"description":"","email":"fiducoldex@fiducoldex.com.co","name":"FIDUCIARIA COLOMBIANA DE COMERCIO EXTERIOR S.A.","phone":"","whatsapp":"3115745015"},{"description":"","email":"financiera@eikondigital.com","name":"EIKON DIGITAL S.A.S.","phone":"","whatsapp":"3103925014"},{"description":"","email":"lcastro@ocesa.co","name":"OCESA COLOMBIA S A S","phone":"","whatsapp":"3167470105"},{"description":"","email":"notificaciones.gen@genommalab.com","name":"GENOMMA LAB COLOMBIA LTDA","phone":"","whatsapp":"3142289234"},{"description":"","email":"mediavolt74@gmail.com","name":"MEDIAVOLT SOLUTIONS","phone":"","whatsapp":"3053973685"},{"description":"","email":"helena.corporativo87@gmail.com","name":"HELENA PATRICIA LUNA SERPA","phone":"","whatsapp":"3133594981"},{"description":"","email":"legaldavita@davita.com","name":"DAVITA COLOMBIA S.A.S","phone":"","whatsapp":"3154124047"},{"description":"","email":"armamosideas10@gmail.com","name":"ARMAMOS TUS IDEAS","phone":"","whatsapp":"3172401110"},{"description":"","email":"natalia8mahecha@gmail.com","name":"NATALIA MARGARITA MAHECHA CERTAIN","phone":"","whatsapp":"3014840591"},{"description":"","email":"info@expertech.com.co","name":"EXPERTOS TECNOLÓGICOS S.A.S","phone":"","whatsapp":"3025980918"},{"description":"","email":"marcelam.sendera@gmail.com","name":"SENDERA GESTIÓN ESTRATÉGICA","phone":"","whatsapp":"3163300761"},{"description":"","email":"notijudicial@accion.co","name":"ACCION SOCIEDAD FIDUCIARIA S.A","phone":"","whatsapp":"3012774475"},{"description":"","email":"comunicados@growdata.com.co","name":"GROW DATA SAS","phone":"","whatsapp":"3223933342"},{"description":"","email":"notificacionesjudiciales@soandes.co","name":"SALUD OCUPACIONAL DE LOS ANDES LIMITADA","phone":"","whatsapp":"3004201334"},{"description":"","email":"agenciamediahaus@gmail.com","name":"MEDIA HAUZ","phone":"","whatsapp":"3118374764"},{"description":"","email":"ishua.rozo@gmail.com","name":"ISHUA ROZO S.A.S","phone":"","whatsapp":"3022646814"},{"description":"","email":"comercial@ontradelogistic.com","name":"ON TRADE LOGISTIC SUPPORT SA","phone":"","whatsapp":"3142459348"},{"description":"","email":"hj.garrote@blemsas.com","name":"BLEM SAS","phone":"","whatsapp":"3173654106"},{"description":"","email":"operaciones@upstrategy.com.co","name":"UPSTRATEGY SAS","phone":"","whatsapp":"3222141846"},{"description":"","email":"contact@somoscasacredo.com","name":"CASA CREDO S.A.S","phone":"","whatsapp":"3232028218"},{"description":"","email":"contacto@flotainteligente.com","name":"FLOTA INTELIGENTE","phone":"","whatsapp":"3229717758"},{"description":"","email":"gerencia@minimalistico.co","name":"MINIMALISTICO SAS","phone":"","whatsapp":"3138136897"},{"description":"","email":"enrique@tusaliados.co","name":"TUS ALIADOS S A S","phone":"","whatsapp":"3167561795"},{"description":"","email":"gerenciafinanciera@logistrade.co","name":"LOGIS TRADE EXPRESS S.A.S.","phone":"","whatsapp":"3132962816"},{"description":"","email":"hvelez@grupo-montserrat.com","name":"GRUPO MONTSERRAT S.A.S.","phone":"","whatsapp":"3214721241"},{"description":"","email":"corporativos@prospective.com.co","name":"WAL AGENCIA DIGITAL S.A.S","phone":"","whatsapp":"3245975645"},{"description":"","email":"notificaciones@bakertilly.co","name":"BAKER TILLY COLOMBIA LEGAL SERVICES SAS.","phone":"","whatsapp":"3043996640"},{"description":"","email":"cliente@skandia.com.co","name":"SKANDIA SOCIEDAD FIDUCIARIA S.A","phone":"","whatsapp":"3112405920"},{"description":"","email":"paola.moreno@estarter.co","name":"ESTARTER TECHNOLOGY SAS","phone":"","whatsapp":"3503452828"},{"description":"","email":"deysymedina@licitarconsultores.org","name":"LICITAR CONSULTORES S.A.S","phone":"","whatsapp":"3118007201"},{"description":"","email":"tatianablancot224@gmail.com","name":"VIAJES OVEJA VAJERA","phone":"","whatsapp":"3006344579"},{"description":"","email":"aviacargoexpressas@gmail.com","name":"AVIACARGO EXPRESS SASA","phone":"","whatsapp":"3219371304"},{"description":"","email":"lifesenseinfo@gmail.com","name":"LIFESENSE SAS","phone":"","whatsapp":"3118670937"},{"description":"","email":"camilo.serrano@repremundo.com.co","name":"REPRESENTACIONES DEL MUNDO S A S REPREMUNDO","phone":"","whatsapp":"3112367667"},{"description":"","email":"spoutingenieria@gmail.com","name":"SPOUT INGENIERIA SAS","phone":"","whatsapp":"3143259186"},{"description":"","email":"human.sas16@gmail.com","name":"HUMAN SAS","phone":"","whatsapp":"3006803070"},{"description":"","email":"inmobiliariaspc@gmail.com","name":"SONIA PATRICIA COCA","phone":"","whatsapp":"3143393475"},{"description":"","email":"cleyton99@hotmail.com","name":"FALX S.A.S","phone":"","whatsapp":"3102701566"},{"description":"","email":"consultorialuzbermudez@gmail.com","name":"LUZ MALLY BERMUDEZ GUTIERREZ","phone":"","whatsapp":"3222496000"},{"description":"","email":"caritonarr@gmail.com","name":"LEIDY CAROLINA NARVAEZ ROBLES","phone":"","whatsapp":"3133691484"},{"description":"","email":"anarosadab@gmail.com","name":"ANA MARIA ROSADA BAQUERO","phone":"","whatsapp":"3208741885"},{"description":"","email":"gaviriana@gmail.com","name":"TERRITORIA 7G S.A.S","phone":"","whatsapp":"3108684764"},{"description":"","email":"manifesto.publicidad@gmail.com","name":"MANIFESTO PUBLICIDAD","phone":"","whatsapp":"3116442964"},{"description":"","email":"trabajoenalturassantmiguel@gmail.com","name":"TRABAJO EN ALTURAS S.S.T.SANT-MIGUEL SAS","phone":"","whatsapp":"3187880438"},{"description":"","email":"gustcadc@gmail.com","name":"GOMEZ BURGOS GUSTAVO ADOLFO","phone":"","whatsapp":"3134346919"},{"description":"","email":"erika.celemin@appraiser.com.co","name":"APPRAISER S A S","phone":"","whatsapp":"3102055756"},{"description":"","email":"ambarconsultoressas@gmail.com","name":"AMBAR CONSULTORES SAS","phone":"","whatsapp":"3156086434"},{"description":"","email":"grsinversionescolombia@gmail.com","name":"GRS INVERSIONES COLOMBIA SAS","phone":"","whatsapp":"3124205066"},{"description":"","email":"rchgroupsas@gmail.com","name":"RCH GROUP SAS","phone":"","whatsapp":"3114854342"},{"description":"","email":"claudiam.ceballos@gmail.com","name":"CONSULTORA MARKETING","phone":"","whatsapp":"3112312487"},{"description":"","email":"felipeospinabuitrago@gmail.com","name":"ESIMCO S.A.S.","phone":"","whatsapp":"3153367099"},{"description":"","email":"nicolasbarahona20@gmail.com","name":"AFRODITA BELLA","phone":"","whatsapp":"3002213687"},{"description":"","email":"segurosyestrategias@gmail.com","name":"SEGUROS Y ESTRATEGIAS LTDA","phone":"","whatsapp":"3108651501"},{"description":"","email":"coach@coachsandramateus.com","name":"FACILITAR COACHING, LIDERAZGO Y COMUNICACIONES SAS","phone":"","whatsapp":"3154786927"},{"description":"","email":"correspondencia@sumasas.com.co","name":"ORGANIZACION SUMA SAS","phone":"","whatsapp":"3152277709"},{"description":"","email":"jason.bermudez@consultechnic.com","name":"CONSULTECHNIC","phone":"","whatsapp":"3178549632"},{"description":"","email":"comercial@conexxion360.com","name":"CONEXXION 360 S.A.S","phone":"","whatsapp":"3506128031"},{"description":"","email":"gerencia@gexperta.com","name":"GRUPO EXPERTA S.A.S","phone":"","whatsapp":"3214992375"},{"description":"","email":"jair.roa@glucompany.com","name":"GLU COLOMBIA SAS","phone":"","whatsapp":"3209022275"},{"description":"","email":"darys.bernal@optimusconsulting.co","name":"OPTIMUS CONSULTING SAS","phone":"","whatsapp":"3006521289"},{"description":"","email":"gerencia@cinadsasesores.com","name":"CINADS ASESORES SAS","phone":"","whatsapp":"3102527903"},{"description":"","email":"info@legalcoach.com.co","name":"LEGAL COACH S A S","phone":"","whatsapp":"3164392100"},{"description":"","email":"director@banderaonline.org","name":"BANDERA SAS","phone":"","whatsapp":"3017752280"},{"description":"","email":"gerencia@cargrowlogistics.com","name":"CARGROW LOGISTICS S.A.S","phone":"","whatsapp":"3001523962"},{"description":"","email":"sergio.gonzalez@cxperiai.com","name":"CXPERIAI S.A.S","phone":"","whatsapp":"3043570834"},{"description":"","email":"gerencia@akuro.co","name":"AKURO SAS","phone":"","whatsapp":"3058670233"},{"description":"","email":"mundotextil2015@gmail.com","name":"MUNDO TEXTIL R B S A S","phone":"","whatsapp":"3102681993"},{"description":"","email":"yudydiaz753@gmail.com","name":"DIAZ FLOREZ YUDY XIMENA","phone":"","whatsapp":"3127268783"},{"description":"","email":"somar.matenimientosas@gmail.com","name":"SOMAR MANTENIMIENTOS SAS","phone":"","whatsapp":"3023017121"},{"description":"","email":"angela.gonzalez@enpopa.com.co","name":"ENPOPA PUBLICIDAD SAS","phone":"","whatsapp":"3112574507"},{"description":"","email":"contacto@appfuture.net","name":"APPFUTURE GROUP SAS","phone":"","whatsapp":"3107718386"},{"description":"","email":"dmi@atavia.co","name":"AGENCIA ATAVIA","phone":"","whatsapp":"3169649128"},{"description":"","email":"contacto@grupotriplea.com.co","name":"AAA MEDICIONES E INGENIERIA SAS","phone":"","whatsapp":"3133500450"},{"description":"","email":"dortiz@gydconsulting.com","name":"G&D CONSULTING GROUP S A S","phone":"","whatsapp":"3174416450"},{"description":"","email":"contacto@bookingeventos.net","name":"BOOKING & EVENTOS SAS","phone":"","whatsapp":"3102040399"},{"description":"","email":"nenekandonga@hotmail.com","name":"NESTOR NEIRA Y SU ORQUESTA LA PESADA","phone":"","whatsapp":"3108139347"},{"description":"","email":"ana.suan@suanconsultores.com","name":"SUAN, CONSULTORES AMBIENTALES S A S","phone":"","whatsapp":"3202370500"},{"description":"","email":"lugo.felipe@torkes.com","name":"TORKES","phone":"","whatsapp":"3153072117"},{"description":"","email":"hugo@alkesconsulting.com","name":"ALKES CONSULTING SAS","phone":"","whatsapp":"3164040513"},{"description":"","email":"info@reiz.co","name":"REIZ DISEÑO Y PUBLICIDAD SAS","phone":"","whatsapp":"3144316526"},{"description":"","email":"comidasantandereana@gmail.com","name":"DETRADICION S.A.S","phone":"","whatsapp":"3112242124"},{"description":"","email":"","name":"SERVIPRES SOLUCIONES EMPRESARIALES SAS","phone":"","whatsapp":""},{"description":"","email":"paulahiguera@2pares.com","name":"SOZII SAS","phone":"","whatsapp":"3202272702"},{"description":"","email":"nury@elianasoto.com","name":"SOTO AVELLANEDA NURY ELIANA","phone":"","whatsapp":"3195837423"},{"description":"","email":"facturacion@kupa.co","name":"ANJUSARI SAS","phone":"","whatsapp":"3205345030"},{"description":"","email":"gestionducumentalibs@gmail.com","name":"INNOVER BUSINESS SOLUTIONS SAS","phone":"","whatsapp":"3133024546"},{"description":"","email":"erzilia.oficial@gmail.com","name":"MARTHA HERSILIA MANRIQUE CASTILLO","phone":"","whatsapp":"3153244855"},{"description":"","email":"almaasesoriaintegral@gmail.com","name":"ALMA - ALTERNATIVAS DE LIDERAZGO Y MOVIMIENTO ACELERADO","phone":"","whatsapp":"3155099327"},{"description":"","email":"somospayidis@gmail.com","name":"GINA PAOLA DAZA ACOSTA","phone":"","whatsapp":"3125219097"},{"description":"","email":"ailefabricadediseno@gmail.com","name":"AILÉ ES FAMILIA S.A.S","phone":"","whatsapp":"3185864420"},{"description":"","email":"andreapenagos95@gmail.com","name":"PENAGOS VARGAS ANDREA PATRICIA","phone":"","whatsapp":"3152419250"},{"description":"","email":"comercial@sasafitch.com","name":"SOLUCIONES AMBIENTALES SAFITCH SAS","phone":"","whatsapp":"3112890540"},{"description":"","email":"respiracamina@gmail.com","name":"RESPIRA Y CAMINA S.A.S","phone":"","whatsapp":"3013790354"},{"description":"","email":"enpausapsicol@gmail.com","name":"EN PAUSA SAS","phone":"","whatsapp":"3142865435"},{"description":"","email":"info@dolphining.com","name":"DOLPHIN INGENIERÍA SAS","phone":"","whatsapp":"3185357318"},{"description":"","email":"diana.perdomo@donegroup.co","name":"DONE GROUP SAS","phone":"","whatsapp":"3163428226"},{"description":"","email":"maglogistics31@gmail.com","name":"MAG LOGISTICS PPRIME SAS","phone":"","whatsapp":"3146181856"},{"description":"","email":"gruposankreuzlab@gmail.com","name":"GRUPO SANKREUZ LAB S.A.S.","phone":"","whatsapp":"3173807495"},{"description":"","email":"d.linarojas@gmail.com","name":"LINA ROCIO ROJAS VERGARA","phone":"","whatsapp":"3002100578"},{"description":"","email":"carolinaher@servirlegal.com","name":"SERVIR LEGAL","phone":"","whatsapp":"3150542306"},{"description":"","email":"subgerencia@dfdefirma.com","name":"INVERSIERRA E HIJOS LTDA","phone":"","whatsapp":"3104785049"},{"description":"","email":"lizy24.98@gmail.com","name":"ARIZA TONCEL LIZY CAROLINA","phone":"","whatsapp":"3105065286"},{"description":"","email":"giovannauurrego@gmail.com","name":"URREA URREGO GIOVANNA","phone":"","whatsapp":"3123792630"},{"description":"","email":"arboris2025@gmail.com","name":"ARBORIS INTEGRALES","phone":"","whatsapp":"3142941541"},{"description":"","email":"eibaez1@hotmail.com","name":"MAQUINARIAS&EQUIPAMIENTOS","phone":"","whatsapp":"3103703689"},{"description":"","email":"pitangus.estudiocreativo@gmail.com","name":"PITANGUS S.A.S","phone":"","whatsapp":"3332459962"},{"description":"","email":"comercial.sostenibilidad@amspecgroup.com","name":"AMSPEC DE COLOMBIA S.A.S","phone":"","whatsapp":"3105762166"},{"description":"","email":"jolarte@comestiblesya.com","name":"COMESTIBLES YA SAS","phone":"","whatsapp":"3207692922"},{"description":"","email":"info@cafeantos.com","name":"CAFÉ ANTOS SAS","phone":"","whatsapp":"3213662547"},{"description":"","email":"caracoldeluz.inclusion@gmail.com","name":"CARACOL DE LUZ","phone":"","whatsapp":"3015376515"},{"description":"","email":"jesua_dj@hotmail.com","name":"JEISON FABIAN SUA RUEDA","phone":"","whatsapp":"3142527980"},{"description":"","email":"ventasnovartec@gmail.com","name":"NOVARTEC CONSTRUCCION Y MANTENIMIENTO SAS","phone":"","whatsapp":"3176239463"},{"description":"","email":"ventas@msacolombia.com","name":"MAQUINARIA Y SOLUCIONES ALIMENTICIAS S.A.S.","phone":"","whatsapp":"3108619270"},{"description":"","email":"abrazodeluz2190@gmail.com","name":"ABRAZO DE LUZ","phone":"","whatsapp":"3143959222"},{"description":"","email":"dmhrueda@gmail.com","name":"DIANA MARIA HERNANDEZ RUEDA","phone":"","whatsapp":"3208357036"},{"description":"","email":"eventos.ethosnursing@gmail.com","name":"ETHOS NURSING GROUP SAS","phone":"","whatsapp":"3102492676"},{"description":"","email":"alejandramoreno.focus@gmail.com","name":"COROTICOS","phone":"","whatsapp":"3124943816"},{"description":"","email":"ceroseis.studiocreativo@gmail.com","name":"CEROSEIS STUDIO CREATIVO","phone":"","whatsapp":"3195297823"},{"description":"","email":"yudexlabs@gmail.com","name":"YUDEXLABS S.A.S","phone":"","whatsapp":"3042758209"},{"description":"","email":"contacto@las2orillas.co","name":"FUNDACION LAS DOS ORILLAS","phone":"","whatsapp":"3115937598"},{"description":"","email":"gerencia@colcimes.com","name":"COLOMBIANA DE CIMENTACIONES ESPECIALES S.A.S.","phone":"","whatsapp":"3157018896"},{"description":"","email":"gerencialazoscontables@gmail.com","name":"LAZOS CONTABLES SAS","phone":"","whatsapp":"3115298127"},{"description":"","email":"photodesign.md@gmail.com","name":"DIAZ VALENCIA MONICA ELISA","phone":"","whatsapp":"3133036341"},{"description":"","email":"caydis.sas@gmail.com","name":"CAYDIS SAS","phone":"","whatsapp":"3108001348"},{"description":"","email":"ipquatiendaderegalos@gmail.com","name":"IPQUA TIENDA DE REGALOS Y ALIMENTOS","phone":"","whatsapp":"3002864831"},{"description":"","email":"morraco8@gmail.com","name":"IZÁ","phone":"","whatsapp":"3118191977"},{"description":"","email":"info@gammaingenieros.com","name":"GAMMA INGENIEROS S.A.S","phone":"","whatsapp":"3164422373"},{"description":"","email":"johanna.forero@provokers.com.co","name":"FEEDBACK PROVOKERS S.A.S.","phone":"","whatsapp":"3174025382"},{"description":"","email":"info@paway.org","name":"PAWAY INVERSIONES SAS","phone":"","whatsapp":"3054064034"},{"description":"","email":"partner@mousolution.com","name":"MOU SOLUTIONS S.A.S","phone":"","whatsapp":"3213213635"},{"description":"","email":"jose.paramo@expansionamericas.com","name":"EXPANSION AMERICAS SAS","phone":"","whatsapp":"3155852266"},{"description":"","email":"vsmenergy22@gmail.com","name":"VSM ENERGY","phone":"","whatsapp":"3222111074"},{"description":"","email":"dreamandtraveltours@gmail.com","name":"DREAM AND TRAVEL SAS","phone":"","whatsapp":"3164818987"},{"description":"","email":"admin@talentstack.com.co","name":"TALENT STACK S.A.S","phone":"","whatsapp":"3508629436"},{"description":"","email":"info@cinemarketing.pro","name":"CINEMARKETING.PRO S.A.S","phone":"","whatsapp":"3143645679"},{"description":"","email":"brakatdotacionessas@gmail.com","name":"BRAKAT DOTACIÓNES SAS","phone":"","whatsapp":"3219527479"},{"description":"","email":"nfromero@verticalsolution.net","name":"VERTICAL SOLUTION SERVICIOS TECNICOS & ADMINISTRATIVOS SAS","phone":"","whatsapp":"3159941440"},{"description":"","email":"ventas@lechonachanchopanza.com","name":"NOVAZOE","phone":"","whatsapp":"3102616983"},{"description":"","email":"dtorot@opensai.org","name":"OPEN SOURCE ACADEMIC INITIATIVE","phone":"","whatsapp":"3132559864"},{"description":"","email":"y7.labs.software@gmail.com","name":"Y7LABS SAS","phone":"","whatsapp":"3185501554"},{"description":"","email":"comunicacionesdian@abccargolog.com","name":"ABC CARGO LOGISTIC S.A.S","phone":"","whatsapp":"3152208943"},{"description":"","email":"contratacionescontraelectric@gmail.com","name":"CONTRAELECTRIC SAS","phone":"","whatsapp":"3214499072"},{"description":"","email":"holalmando@gmail.com","name":"ALMANDO S.A.S","phone":"","whatsapp":"3125685204"},{"description":"","email":"info@lionconsulting.com.co","name":"LION CONSULTING SAS","phone":"","whatsapp":"3124826781"},{"description":"","email":"management@wolfgis.tech","name":"WOLFGIS S.A.S.","phone":"","whatsapp":"3188937254"},{"description":"","email":"angie.k.f@hotmail.com","name":"FANDIÑO CALDERON ANGIE KATHERINE","phone":"","whatsapp":"3172332282"},{"description":"ofrecemos servicios de manicura, pedicura, uñas semipermanente, polygel, soft gel, nail art, spa para manos y pies, retiro de productos, fortalecimiento de uñas y tratamiento de cuidado personal. tamb","email":"lcilunails@gmail.com","name":"LUCI-LU NAILS","phone":"","whatsapp":"3337130721"},{"description":"","email":"rhinnosafety@gmail.com","name":"RHINNO SAFETY DOTACIONES SAS","phone":"","whatsapp":"3223526979"},{"description":"","email":"bykalrutasegura@gmail.com","name":"BYKAL RUTA SEGURA SAS","phone":"","whatsapp":"3157780413"},{"description":"","email":"humusapiens.ecolab@gmail.com","name":"HUMUSAPIENS ECOLAB SAS","phone":"","whatsapp":"3147216621"},{"description":"","email":"contacto@siaseguros.co","name":"SIA LTDA","phone":"","whatsapp":"3134340872"},{"description":"","email":"danieltafur@talamo-consulting.com","name":"TÁLAMO CONSULTING SAS","phone":"","whatsapp":"3152866965"},{"description":"","email":"contabilidad@tomate.com.co","name":"TOMATE AGENCIA DIGITAL SAS","phone":"","whatsapp":"3058177310"},{"description":"","email":"info@tintasplasticel.com","name":"TINTAS PLASTICEL S.A.S","phone":"","whatsapp":"3108705730"},{"description":"","email":"info@siscomputo.com","name":"SISCOMPUTO LTDA","phone":"","whatsapp":"3005026722"},{"description":"","email":"luenfra0122@gmail.com","name":"NEGOCIOS E INVERSIONES SANTAMARIA SAS","phone":"","whatsapp":"3114800578"},{"description":"","email":"hola@somosct.com","name":"SOMOS CONTADORES TRIBUTARISTAS SAS","phone":"","whatsapp":"3104072694"},{"description":"","email":"proyectos@velpacksas.com","name":"VELPACK S.A.S","phone":"","whatsapp":"3232264964"},{"description":"","email":"abirchenall@avarstechnology.com","name":"AVARS TECHNOLOGY S.A.S.","phone":"","whatsapp":"3153662937"},{"description":"","email":"info@datecma.com","name":"DATECMA SAS","phone":"","whatsapp":"3194981042"},{"description":"","email":"notificaciones@ikbo.co","name":"IKBO S A S","phone":"","whatsapp":"3156128815"},{"description":"","email":"gerencia@cryptuladv.com","name":"SAB-IA & CRYPTULADV S.A.S","phone":"","whatsapp":"3115932474"},{"description":"","email":"fenovaconsulting@gmail.com","name":"FENOVA CONSULTING S.A.S.","phone":"","whatsapp":"3106881095"},{"description":"","email":"dotacionesd1a@gmail.com","name":"DOTACIONES D1A SAS","phone":"","whatsapp":"3144313495"},{"description":"","email":"info@elgsis.com.co","name":"ELGAMA SISTEMOS DE COLOMBIA SAS","phone":"","whatsapp":"3158319864"},{"description":"","email":"proyectos@payasito.com.co","name":"INDUSTRIAS PAYASITO","phone":"","whatsapp":"3013811372"},{"description":"","email":"kpalacios@uptreslegal.com","name":"UPTRES LEGAL S.A.S","phone":"","whatsapp":"3163918418"},{"description":"","email":"tecnisolucionessas@gmail.com","name":"TECNI-SOLUCIONES S.A.S","phone":"","whatsapp":"3185196442"},{"description":"","email":"lorena.leon@jbb.gov.co","name":"JARDÍN BOTÁNICO JOSÉ CELESTINO MUTIS","phone":"","whatsapp":"3104865178"},{"description":"","email":"sothysaludips@gmail.com","name":"SOTHYSALUD IPS SAS","phone":"","whatsapp":"3175841735"},{"description":"","email":"dlhealthsas@gmail.com","name":"DL HEALTH","phone":"","whatsapp":"3012001211"},{"description":"","email":"gerencia@outsourcers.com.co","name":"OUTSOURCERS DE COLOMBIA SAS","phone":"","whatsapp":"3186454279"},{"description":"","email":"citricosguerrero.01@gmail.com","name":"COMERCIALIZADORA CITRICOS J GUERRERO S.A.S","phone":"","whatsapp":"3008615173"},{"description":"","email":"administracion@legacycrew.com.co","name":"LEGACYCREW S.A.S.","phone":"","whatsapp":"3003128480"},{"description":"","email":"marketingrollup@gmail.com","name":"ROLLUP CONSULTING","phone":"","whatsapp":"3205205123"},{"description":"","email":"gerenciacomercial@eliteinternational.com.co","name":"ELITE INTERNATIONAL SAS","phone":"","whatsapp":"3132954895"},{"description":"","email":"info@feliceviaggiare.it","name":"FELICE VIAGGIARE OPERADOR TURISTICO S.A.S.","phone":"","whatsapp":"3123089037"},{"description":"","email":"paula.gonzalez@credibanco.com","name":"COPILOTO COLOMBIA S.A.S","phone":"","whatsapp":"3212384640"},{"description":"","email":"alejandrog@grupo-3k.com","name":"GRUPO 3K SAS","phone":"","whatsapp":"3171200888"},{"description":"","email":"camcomex@hotmail.com","name":"ASOCIACION CAMARA DE COMERCIO E INTEGRACION COLOMBO MEXICANA","phone":"","whatsapp":"3162201109"},{"description":"","email":"rafael.jaimes@cesfa.edu.co","name":"BUSINESS & LANGUAGE SOLUTIONS SAS","phone":"","whatsapp":"3014893304"},{"description":"","email":"geredina.aguirre@cielo.travel","name":"CIELO TRAVEL SAS","phone":"","whatsapp":"3103383187"},{"description":"","email":"contacto@floresya.co","name":"FLORES YA SAS","phone":"","whatsapp":"3112178663"},{"description":"","email":"vadesarrollo.ingenieril@gmail.com","name":"DESARROLLO INGENIERIL S.A.S","phone":"","whatsapp":"3126605207"},{"description":"","email":"aespinosa@overaz.com.co","name":"AGENCIA DE VIAJES AZ S.A.S.","phone":"","whatsapp":"3142752350"},{"description":"","email":"kathegonzalez3199@gmail.com","name":"GONZALEZ ARAGONEZ DIANA KATHERINE","phone":"","whatsapp":"3188732717"},{"description":"","email":"yennipaolap@yahoo.es","name":"PARDO MORA YENNI PAOLA","phone":"","whatsapp":"3133191745"},{"description":"","email":"ardila.beto@gmail.com","name":"EDGARD A. ARDILA ROA.","phone":"","whatsapp":"3214505639"},{"description":"","email":"masatofuentes@gmail.com","name":"MASATO FUENTES","phone":"","whatsapp":"3002681711"},{"description":"","email":"ruedasycarretillaslyl@gmail.com","name":"RUEDAS Y CARRETILLAS L Y L S.A.S.","phone":"","whatsapp":"3209491548"},{"description":"","email":"admin@britcham.com.co","name":"BRITISH COLOMBIAN CHAMBER OF COMMERCE","phone":"","whatsapp":"3202948502"},{"description":"","email":"dlesantafecandelaria@gmail.com","name":"LUIS ALFONSO VENEGAS GUERRERO","phone":"","whatsapp":"3208324752"},{"description":"","email":"colparadise@gmail.com","name":"COLOMBIA PARADISE TRAVEL S A S","phone":"","whatsapp":"3133644589"},{"description":"","email":"representantewasp@gmail.com","name":"INSTITUTO COLOMBIANO DE CAPACITACION LABORAL INCOL SAS","phone":"","whatsapp":"3203962296"},{"description":"","email":"vernetrzuelrep@gmail.com","name":"VERNE TRIP REPRESENTACIONES TURÍSTICAS SAS","phone":"","whatsapp":"3155622483"},{"description":"","email":"ventas1@hotelbestwestern93.com","name":"STANZIA 93 SAS","phone":"","whatsapp":"3144783048"},{"description":"","email":"minzdenim@gmail.com","name":"MINZ DENIM SAS","phone":"","whatsapp":"3163199652"},{"description":"","email":"david@edupleia.com","name":"EDUPLEIA TECH S.A.S.","phone":"","whatsapp":"3212594908"},{"description":"","email":"contralor@hotelescosmos.com","name":"HOTELES COSMOS S A S","phone":"","whatsapp":"3125869148"},{"description":"","email":"info.federacionchocolate@fedecacao.com.co","name":"FEDERACION CHOCOLATE S.A.S","phone":"","whatsapp":"3176941833"},{"description":"","email":"comercial@autoclubikerteam.com","name":"AUTOCLUB BIKER TEAM SAS","phone":"","whatsapp":"3026415174"},{"description":"","email":"sergiohernandez@devi.com.co","name":"DEVI TRANSFORMACION COMERCIAL Y HUMANA SAS","phone":"","whatsapp":"3132286290"}];
+
+    // --- Classifier ---
+    const VERTICAL_RULES = [
+      [/RESTAURANTE|CAFE|COMIDA|ALIMENTO|COCINA|GOURMET|PANADERIA|CARNICERIA|FRUTA|BEBIDA|TRAGO|BAR\b|PUB\b|PIZZERIA|HAMBURGUESA|SUSHI|COMESTIBLES?|BOUTIQUE\s+DEL\s+CACAO|FRIGORIFICO|CAFÉ|ANTOS|LUMPIA|TAUSCH|PAYASITO|TINTAS|PLASTICEL|FRUTSALVA|AGUA\s+DULCE|COMAPAN|RUAJ/i, 'Alimentos & Bebidas'],
+      [/SALON|BARBERIA|SPA|NAILS|NAIL|BEAUTY|BELLEZA|EST[EÉ]TICA|MAQUILLAJE|PELUQUERIA|U[ÑN]AS|MASSAGE|AFRODITA|LUCI-LU/i, 'Belleza & Estética'],
+      [/INMOBILIAR|CONSTRUCCION|URBANISMO|ARQUITECTURA|DISE[ÑN]O\s+INTERIOR|INTERIORISMO|PROPIEDAD|REAL\s+ESTATE|CEMENTO|INSTALACIONES|ARQHNS|CONSTRUIR|NOVARTEC|DIMOTEX/i, 'Inmobiliario / Construcción'],
+      [/TECH|TECHNOLOG|SOFTWARE|SISTEMAS?|DIGITAL|DATA|CLOUD|AI\b|IA\b|AUTOMATIZACI[OÓ]N|LABS?\b|TECHNOLOGIES|DESARROLLO|PROGRAMACION|FINTech|ECO\s?TECH|CERKYA|LANZ|WORLD|AC\s?SYSTEMS|Y7LABS|DATECMA|AVARS|VELPACK|IKBO|CXPERIAI|ESTARTER|EXPERTOS\s+TECNOL|PARAMO\s+LABS|BLIPK|WD\s+INGENIERIA|PITANGUS/i, 'Tecnología / Software'],
+      [/AGENCIA|MARKETING|PUBLICIDAD|BRANDING|COMUNICACI[OÓ]N|CREATIV[OA]|DISE[ÑN]O|SEO\b|ADVERTISING|MEDIA|CONTENT|AGENCIA\s+ATAVIA|TOMATE|WAL\s+AGENCIA|REIZ|ENPOPA|MANIFESTO|CINEMARKETING|ROLLUP|CRE7TIVE|MORPHO/i, 'Marketing / Publicidad'],
+      [/LOGISTICA|TRANSPORTE|CARGO|FLETE|DISTRIBUCI[OÓ]N|DELIVERY|ENVIO|EMBARQUE|NAVIERA|CARGROW|MAG\s+LOGISTICS|ABC\s+CARGO|ON\s+TRADE|LOGIS\s+TRADE|AVIACARGO/i, 'Logística & Transporte'],
+      [/SALUD|MEDIC[OA]|HOSPITAL|CLINICA|IPS|FARMACIA|ODONTOLOG|PSIC[OÓ]LOG|BIENESTAR|VETERINARIA|NUTRICION|GYM|FITNESS|SOTHYSALUD|DL\s+HEALTH|EN\s+PAUSA|RESPIRA/i, 'Salud & Bienestar'],
+      [/CONSULTOR|ASESORIA|ABOGADO|CONTADOR|NOTARIA|FIDUCIARIA|LEGAL|TRIBUTAR|FINANCIER|AUDITORIA|COACHING|LIDERAZGO/i, 'Consultoría / Servicios Profesionales'],
+      [/TURISMO|VIAJE|HOTEL|EVENTO|MATRIMONIO|FESTIVAL|TOUR|AVENTURA|BOOKING|RESERVAS|FELICE|VIAGGIARE|DREAM\s+AND\s+TRAVEL|CIELO\s+TRAVEL|GUAIA|VIAJES\s+OVEJA|OCESA/i, 'Turismo & Eventos'],
+      [/TIENDA|VENTA|RETAIL|COMERCIO|SUPERMERCADO|MERCADO|BOUTIQUE|MODA|ROPA|CALZADO|ZAPATERIA|DOTACIONES|D1A|BRAKAT|FALX|MUNDO\s+TEXTIL/i, 'Retail / Comercio'],
+      [/EDUCACION|COLEgio|UNIVERSIDAD|INSTITUTO|CAPACITACION|CURSO|ACADEMIA|FORMACION|TUTOR/i, 'Educación'],
+      [/BANCO|SEGURO|FIDUCIARIA|FINANCIER|FINTECH|INVERSION|BOLSA|CR[EÉ]DITO|TARJETA|PAGOS?|COPILOTO/i, 'Finanzas / Seguros'],
+      [/MANUFACTURA|INDUSTRIA|FABRICA|PRODUCCION|PLANTA|MOLINO|METAL|MADERA|QUIMICA|MAQUINARIA|EQUIPAMIENTO|INPLASCO/i, 'Manufactura / Industrial'],
+      [/GOBIERNO|ALCALDIA|SECRETARIA|MINISTERIO|FUNDACION|ONG\b|ASOCIACION|SIN\s+ANIMO/i, 'Gobierno / Sin ánimo de lucro'],
+    ];
+
+    const TIPO_RULES = [
+      [/CONJUNTO|RESIDENCIAL|EDIFICIO|TORRE/i, 'Conjunto Residencial'],
+      [/AGENCIA|ESTUDIO|CREATIV|DISEÑO|PUBLICIDAD|MARKETING|BRANDING/i, 'Agencia / Estudio'],
+      [/TECH|TECHNOLOG|SOFTWARE|LABS?|STARTUP/i, 'Startup / Tech'],
+      [/ABOGADO|CONTADOR|DOCTOR|ARQUITECTO|INGENIERO|PSICOLOGO|CONSULTOR|ASESOR|COACH/i, 'Profesional Liberal'],
+      [/SAS?\b|S\.?A\.?\b|LTDA|E\.?U\.?\b|COOP|FUNDACION|ASOCIACION/i, 'Empresa'],
+    ];
+
+    function detectarVertical(texto) {
+      for (const [regex, vertical] of VERTICAL_RULES) {
+        if (regex.test(texto)) return vertical;
+      }
+      return 'Otro';
+    }
+
+    function detectarTipo(texto) {
+      for (const [regex, tipo] of TIPO_RULES) {
+        if (regex.test(texto)) return tipo;
+      }
+      return 'Otro';
+    }
+
+    function detectarServicio(vertical) {
+      const map = {
+        'Alimentos & Bebidas': 'P-Foodie', 'Belleza & Estética': 'P-Book',
+        'Inmobiliario / Construcción': 'P-Urban', 'Tecnología / Software': 'Páginas Web',
+        'Marketing / Publicidad': 'Marketing Digital', 'Logística & Transporte': 'Software a Medida',
+        'Salud & Bienestar': 'Páginas Web', 'Consultoría / Servicios Profesionales': 'Páginas Web',
+        'Turismo & Eventos': 'Páginas Web', 'Retail / Comercio': 'Tienda Online',
+        'Educación': 'Páginas Web', 'Finanzas / Seguros': 'Páginas Web',
+        'Manufactura / Industrial': 'Software a Medida', 'Gobierno / Sin ánimo de lucro': 'Páginas Web',
+      };
+      return map[vertical] || 'Páginas Web';
+    }
+
+    function clasificar(contacto) {
+      const texto = `${contacto.name || ''} ${contacto.email || ''} ${contacto.description || ''}`;
+      const vertical = detectarVertical(texto);
+      const tipo = detectarTipo(texto);
+      const servicio = detectarServicio(vertical);
+      let score = 0;
+      if (contacto.email) score += 12;
+      if (contacto.whatsapp || contacto.phone) score += 10;
+      if (contacto.name) score += 8;
+      if (contacto.description) score += 5;
+      if (tipo === 'Empresa') score += 15;
+      else if (tipo === 'Agencia / Estudio' || tipo === 'Startup / Tech') score += 12;
+      else if (tipo === 'Profesional Liberal') score += 10;
+      else if (tipo === 'Conjunto Residencial') score += 11;
+      else score += 3;
+      const highV = ['Retail / Comercio', 'Turismo & Eventos', 'Consultoría / Servicios Profesionales', 'Salud & Bienestar', 'Educación', 'Logística & Transporte', 'Manufactura / Industrial'];
+      if (highV.includes(vertical)) score += 15;
+      else if (vertical !== 'Otro') score += 10;
+      else score += 3;
+      if (servicio !== 'Sin servicio claro') score += 10;
+      score = Math.min(100, score);
+      const quality = score >= 55 ? 'Alto' : score >= 35 ? 'Medio' : 'Bajo';
+      const prioridad = score >= 65 && quality === 'Alto' ? 'Alta' : score >= 45 ? 'Media' : 'Baja';
+      const tags = [`tipo:${tipo.toLowerCase().replace(/\s+/g, '-')}`, `vertical:${vertical.toLowerCase().replace(/[&\s]+/g, '-')}`];
+      if (servicio !== 'Sin servicio claro') tags.push(`svc:${servicio.toLowerCase().replace(/\s+/g, '-')}`);
+      if (quality === 'Alto') tags.push('datos-completos');
+      if (prioridad === 'Alta') tags.push('prioridad-alta');
+      return { tipo_contacto: tipo, vertical, servicio_potencial: servicio, data_quality: quality, lead_score: score, prioridad, tags, motivo_score: `${vertical} | ${servicio} | ${tipo} | ${prioridad} | ${quality} | ${score}` };
+    }
+
+    async function runImport() {
+      const status = document.getElementById('status');
+      const btn = document.getElementById('runBtn');
+      btn.disabled = true;
+      btn.textContent = 'Procesando...';
+      status.textContent = 'Cargando emails existentes de Firestore...\n';
+
+      try {
+        const existingSnap = await getDocs(collection(db, 'crm_contacts'));
+        const existingEmails = new Set();
+        existingSnap.docs.forEach(d => {
+          const email = (d.data().email || '').toLowerCase().trim();
+          if (email) existingEmails.add(email);
+        });
+        status.textContent += `Emails existentes en CRM: ${existingEmails.size}\n\n`;
+
+        let nuevos = 0, duplicados = 0, errores = 0;
+        const BATCH_SIZE = 400;
+        let batch = [];
+        let batchCount = 0;
+
+        for (const item of NEW_CONTACTS) {
+          const email = (item.email || '').toLowerCase().trim();
+          if (!email) { errores++; continue; }
+          if (existingEmails.has(email)) { duplicados++; continue; }
+
+          const clasificacion = clasificar(item);
+          const doc = {
+            nombre: (item.name || '').trim(),
+            email: email,
+            whatsapp: (item.whatsapp || '').trim(),
+            telefono: (item.phone || '').trim(),
+            empresa: (item.name || '').trim(),
+            servicio: '',
+            mensaje: (item.description || '').trim(),
+            fuente: 'scraping_240',
+            estado: 'nuevo',
+            leido: false,
+            respondido: false,
+            esLead: false,
+            creadoEn: serverTimestamp(),
+            ...clasificacion,
+          };
+
+          batch.push(addDoc(collection(db, 'crm_contacts'), doc));
+          existingEmails.add(email);
+          nuevos++;
+          batchCount++;
+
+          if (batchCount >= BATCH_SIZE) {
+            status.textContent += `Enviando lote de ${batchCount}...\n`;
+            await Promise.all(batch);
+            batch = [];
+            batchCount = 0;
+          }
+        }
+
+        if (batch.length > 0) {
+          status.textContent += `Enviando último lote de ${batch.length}...\n`;
+          await Promise.all(batch);
+        }
+
+        document.getElementById('nuevos').textContent = nuevos;
+        document.getElementById('duplicados').textContent = duplicados;
+        document.getElementById('errores').textContent = errores;
+
+        status.textContent += `\n✅ Completado:\n`;
+        status.textContent += `  🟢 Nuevos importados: ${nuevos}\n`;
+        status.textContent += `  🟡 Duplicados omitidos: ${duplicados}\n`;
+        status.textContent += `  🔴 Errores (sin email): ${errores}\n`;
+        status.textContent += `\nTotal en CRM: ${existingEmails.size + nuevos}`;
+
+        btn.textContent = 'Importación completada';
+      } catch (error) {
+        status.textContent += `\n❌ Error: ${error.message}\n`;
+        btn.disabled = false;
+        btn.textContent = 'Reintentar';
+      }
+    }
+
+    window.runImport = runImport;
+  </script>
+</body>
+</html>

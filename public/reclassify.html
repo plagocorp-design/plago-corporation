@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Re-clasificar contactos — Plago CRM</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #0a0a0a; color: #e5e5e5; padding: 2rem; }
+    h1 { color: #ff3333; font-size: 1.5rem; margin-bottom: 1rem; }
+    #status { margin: 1rem 0; padding: 1rem; background: #111; border: 1px solid #333; border-radius: 8px; min-height: 100px; font-family: monospace; font-size: 0.85rem; white-space: pre-wrap; overflow-y: auto; max-height: 500px; }
+    button { background: #ff3333; color: #fff; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 600; }
+    button:hover { background: #cc2a2a; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .count { font-size: 0.9rem; color: #888; margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { padding: 0.5rem; text-align: left; border-bottom: 1px solid #222; font-size: 0.8rem; }
+    th { color: #ff3333; font-weight: 600; }
+    tr:hover { background: #1a1a1a; }
+  </style>
+</head>
+<body>
+  <h1>Re-clasificar contactos CRM</h1>
+  <p class="count" id="count">Cargando contactos...</p>
+  <button id="runBtn" disabled onclick="runReclassify()">Re-clasificar ahora</button>
+  <div id="status">Esperando...</div>
+  <div id="results"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, getDocs, doc, updateDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBsVh8N3mRpJlPqgJy7z76GfQHnQVgFv94",
+      authDomain: "plagocorpco.firebaseapp.com",
+      projectId: "plagocorpco",
+      storageBucket: "plagocorpco.firebasestorage.app",
+      messagingSenderId: "657138235229",
+      appId: "1:657138235229:web:525903038805c128f688c0",
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // --- Classifier (from src/lib/contactClassifier.ts) ---
+
+    const TIPOS_CONTACTO = ["Empresa", "Persona", "Conjunto Residencial", "Agencia / Estudio", "Startup / Tech", "Profesional Liberal", "Otro"];
+    const VERTICALES = ["Alimentos & Bebidas", "Belleza & Estética", "Inmobiliario / Construcción", "Tecnología / Software", "Marketing / Publicidad", "Logística & Transporte", "Salud & Bienestar", "Consultoría / Servicios Profesionales", "Turismo & Eventos", "Retail / Comercio", "Educación", "Finanzas / Seguros", "Manufactura / Industrial", "Gobierno / Sin ánimo de lucro", "Otro"];
+
+    const VERTICAL_RULES = [
+      [/RESTAURANTE|CAFE|COMIDA|ALIMENTO|COCINA|GOURMET|PANADERIA|CARNICERIA|FRUTA|BEBIDA|TRAGO|BAR\b|PUB\b|PIZZERIA|HAMBURGUESA|SUSHI|COMESTIBLES?|BOUTIQUE\s+DEL\s+CACAO|FRIGORIFICO|CAFÉ|ANTOS|LUMPIA|TAUSCH|PAYASITO|TINTAS|PLASTICEL|FRUTSALVA|AGUA\s+DULCE|COMAPAN|RUAJ/i, 'Alimentos & Bebidas'],
+      [/SALON|BARBERIA|SPA|NAILS|NAIL|BEAUTY|BELLEZA|EST[EÉ]TICA|MAQUILLAJE|PELUQUERIA|U[ÑN]AS|MASSAGE|AFRODITA|LUCI-LU/i, 'Belleza & Estética'],
+      [/INMOBILIAR|CONSTRUCCION|URBANISMO|ARQUITECTURA|DISE[ÑN]O\s+INTERIOR|INTERIORISMO|PROPIEDAD|REAL\s+ESTATE|CEMENTO|INSTALACIONES|ARQHNS|CONSTRUIR|NOVARTEC|DIMOTEX/i, 'Inmobiliario / Construcción'],
+      [/TECH|TECHNOLOG|SOFTWARE|SISTEMAS?|DIGITAL|DATA|CLOUD|AI\b|IA\b|AUTOMATIZACI[OÓ]N|LABS?\b|TECHNOLOGIES|DESARROLLO|PROGRAMACION|FINTech|ECO\s?TECH|CERKYA|LANZ|WORLD|AC\s?SYSTEMS|Y7LABS|DATECMA|AVARS|VELPACK|IKBO|CXPERIAI|ESTARTER|EXPERTOS\s+TECNOL|PARAMO\s+LABS|BLIPK|WD\s+INGENIERIA|PITANGUS/i, 'Tecnología / Software'],
+      [/AGENCIA|MARKETING|PUBLICIDAD|BRANDING|COMUNICACI[OÓ]N|CREATIV[OA]|DISE[ÑN]O|SEO\b|ADVERTISING|MEDIA|CONTENT|AGENCIA\s+ATAVIA|TOMATE|WAL\s+AGENCIA|REIZ|ENPOPA|MANIFESTO|CINEMARKETING|ROLLUP|CRE7TIVE|MORPHO/i, 'Marketing / Publicidad'],
+      [/LOGISTICA|TRANSPORTE|CARGO|FLETE|DISTRIBUCI[OÓ]N|DELIVERY|ENVIO|EMBARQUE|NAVIERA|CARGROW|MAG\s+LOGISTICS|ABC\s+CARGO|ON\s+TRADE|LOGIS\s+TRADE|AVIACARGO/i, 'Logística & Transporte'],
+      [/SALUD|MEDIC[OA]|HOSPITAL|CLINICA|IPS|FARMACIA|ODONTOLOG|PSIC[OÓ]LOG|BIENESTAR|VETERINARIA|NUTRICION|GYM|FITNESS|SOTHYSALUD|DL\s+HEALTH|EN\s+PAUSA|RESPIRA/i, 'Salud & Bienestar'],
+      [/CONSULTOR|ASESORIA|ABOGADO|CONTADOR|NOTARIA|FIDUCIARIA|LEGAL|TRIBUTAR|FINANCIER|AUDITORIA|COACHING|LIDERAZGO|UPTRES|SERVIR\s+LEGAL|INVIERTA|SKANDIA|ACCION\s+SOCIEDAD|FIDUCIARIA\s+COLOMBIANA|SERVICIOS\s+BOLIVAR|BAKER\s+TILLY|GOMEZ\s+BURGOS|SOMOS\s+CONTADORES|LAZOS\s+CONTABLES|FENOVA|ALKES|G\&D|AAA\s+MEDICIONES|CONSULTECHNIC|OPTIMUS|GLU|GRUPO\s+EXPERTA|CONEXXION|ORGANIZACION\s+SUMA|FACILITAR|SEGUROS\s+Y\s+ESTRATEGIAS|AMBAR|APPRAISER|LICITAR/i, 'Consultoría / Servicios Profesionales'],
+      [/TURISMO|VIAJE|HOTEL|RESTAURANTE|EVENTO|MATRIMONIO|FESTIVAL|TOUR|AVENTURA|BOOKING|RESERVAS|FELICE|VIAGGIARE|DREAM\s+AND\s+TRAVEL|CIELO\s+TRAVEL|GUAIA|VIAJES\s+OVEJA|OCESA/i, 'Turismo & Eventos'],
+      [/TIENDA|VENTA|RETAIL|COMERCIO|SUPERMERCADO|MERCADO|BOUTIQUE|MODA|ROPA|CALZADO|ZAPATERIA|DOTACIONES|D1A|BRAKAT|FALX|MUNDO\s+TEXTIL/i, 'Retail / Comercio'],
+      [/EDUCACION|COLEgio|UNIVERSIDAD|INSTITUTO|CAPACITACION|CURSO|ACADEMIA|FORMACION|TUTOR|OPEN\s+SOURCE\s+ACADEMIC|PRACTICE\s+AND\s+STUDY/i, 'Educación'],
+      [/BANCO|SEGURO|FIDUCIARIA|FINANCIER|FINTECH|INVERSION|BOLSA|CR[EÉ]DITO|TARJETA|PAGOS?|COPILOTO|INVERSIONES\s+SANTAMARIA|GRS\s+INVERSIONES|PAWAY/i, 'Finanzas / Seguros'],
+      [/MANUFACTURA|INDUSTRIA|FABRICA|PRODUCCION|PLANTA|MOLINO|METAL|MADERA|QUIMICA|MAQUINARIA|EQUIPAMIENTO|INPLASCO/i, 'Manufactura / Industrial'],
+      [/GOBIERNO|ALCALDIA|SECRETARIA|MINISTERIO|FUNDACION|ONG\b|ASOCIACION|SIN\s+ANIMO|CAMARA\s+DE\s+COMERCIO|BRITISH\s+COLOMBIAN|JARDIN\s+BOTANICO|LAS\s+DOS\s+ORILLAS|ABRAZO\s+DE\s+LUZ|CARACOL\s+DE\s+LUZ/i, 'Gobierno / Sin ánimo de lucro'],
+      [/VIAJES|TRAVEL|TOUR|AVENTURA|GUAIA|OVEJA/i, 'Turismo & Eventos'],
+      [/CONTABLE|CONTADOR|TRIBUTAR|FISCAL|LIBROS|CUENTAS/i, 'Consultoría / Servicios Profesionales'],
+      [/DOTACION|UNIFORME|INDUMENTARIA|EPP|SEGURIDAD\s+INDUSTRIAL|TRABAJO\s+EN\s+ALTURAS|RHINNO|DOTACIONES/i, 'Retail / Comercio'],
+      [/ENERGIA|SOLAR|FOTOVOLTAICO|EOLICA|RENOVABLE|VSM\s+ENERGIA|AC\s+SYSTEMS/i, 'Manufactura / Industrial'],
+      [/CARGO|LOGISTICA|FLETE|EMBARQUE|TRANSPORTE|DISTRIBUCION/i, 'Logística & Transporte'],
+      [/CONSULTORIA|ASESORIA|ESTRATEGIA|GERENCIA|DIRECCION|MANAGEMENT|EJE\s+ESTRATEGICO/i, 'Consultoría / Servicios Profesionales'],
+      [/PUBLICIDAD|COMUNICACION|RELACIONES\s+PUBLICAS|PRENSA|MEDIA|CONTENIDO/i, 'Marketing / Publicidad'],
+      [/PRODUCCION|AUDIO|VIDEO|FOTOGRAFIA|CINE|STUDIO|ESTUDIO/i, 'Marketing / Publicidad'],
+    ];
+
+    function detectarVertical(texto) {
+      for (const [regex, vertical] of VERTICAL_RULES) {
+        if (regex.test(texto)) return vertical;
+      }
+      return "Otro";
+    }
+
+    function detectarTipoContacto(texto) {
+      if (/CONJUNTO|RESIDENCIAL|APARTAMENTO|EDIFICIO|TORRE/i.test(texto)) return "Conjunto Residencial";
+      if (/SALON|BARBERIA|SPA\b/i.test(texto)) return "Persona";
+      if (/RESTAURANTE|CAFE|TIENDA|LOCAL|COMERCIO|NEGOCIO/i.test(texto)) return "Empresa";
+      if (/AGENCIA|ESTUDIO|CONSULTORIO/i.test(texto)) return "Agencia / Estudio";
+      if (/STARTUP|TECH|LAB/i.test(texto)) return "Startup / Tech";
+      if (/ABOGADO|CONTADOR|DOCTOR|ARQUITECTO|INGENIERO|PSICOLOGO/i.test(texto)) return "Profesional Liberal";
+      if (/\bSAS?\b|\bS\.?A\.?\b|\bLTDA\b|\bE\.?U\.?\b|\bCOOP\b/i.test(texto)) return "Empresa";
+      return "Otro";
+    }
+
+    function detectarServicio(vertical) {
+      const map = {
+        "Alimentos & Bebidas": "P-Foodie",
+        "Belleza & Estética": "P-Book",
+        "Inmobiliario / Construcción": "P-Urban",
+        "Tecnología / Software": "Páginas Web",
+        "Marketing / Publicidad": "Marketing Digital",
+        "Logística & Transporte": "Software a Medida",
+        "Salud & Bienestar": "Páginas Web",
+        "Consultoría / Servicios Profesionales": "Páginas Web",
+        "Turismo & Eventos": "Páginas Web",
+        "Retail / Comercio": "Tienda Online",
+        "Educación": "Páginas Web",
+        "Finanzas / Seguros": "Páginas Web",
+        "Manufactura / Industrial": "Software a Medida",
+        "Gobierno / Sin ánimo de lucro": "Páginas Web",
+      };
+      return map[vertical] || "Páginas Web";
+    }
+
+    function calcularDataQuality(contacto) {
+      let score = 0;
+      if (contacto.email) score += 2;
+      if (contacto.telefono) score += 2;
+      if (contacto.empresa) score += 1;
+      if (contacto.whatsapp) score += 1;
+      if (contacto.mensaje) score += 1;
+      if (score >= 6) return "Alto";
+      if (score >= 3) return "Medio";
+      return "Bajo";
+    }
+
+    function calcularLeadScore(contacto, tipo, vertical, servicio, quality) {
+      let score = 0;
+      if (contacto.email) score += 10;
+      if (contacto.telefono) score += 8;
+      if (contacto.empresa) score += 6;
+      if (contacto.mensaje) score += 4;
+      if (contacto.whatsapp) score += 2;
+      if (tipo === "Empresa") score += 10;
+      else if (tipo === "Agencia / Estudio" || tipo === "Startup / Tech") score += 8;
+      else if (tipo === "Profesional Liberal") score += 6;
+      else if (tipo === "Conjunto Residencial") score += 7;
+      else if (tipo === "Persona") score += 3;
+      const highVerticals = ["Retail / Comercio", "Turismo & Eventos", "Consultoría / Servicios Profesionales", "Salud & Bienestar", "Educación", "Logística & Transporte", "Manufactura / Industrial", "Gobierno / Sin ánimo de lucro"];
+      if (highVerticals.includes(vertical)) score += 15;
+      else if (vertical !== "Otro") score += 10;
+      else score += 3;
+      if (servicio && servicio !== "Otro") score += 10;
+      if (quality === "Alto") score += 10;
+      else if (quality === "Medio") score += 5;
+      return Math.min(100, score);
+    }
+
+    function calcularPrioridad(score, quality) {
+      if (score >= 65 && quality === "Alto") return "Alta";
+      if (score >= 45) return "Media";
+      return "Baja";
+    }
+
+    function generarTags(tipo, vertical, servicio, prioridad, quality, email, telefono) {
+      const tags = [];
+      if (tipo) tags.push(`tipo:${tipo.toLowerCase().replace(/[\s\/]/g, "-")}`);
+      if (vertical && vertical !== "Otro") tags.push(`vertical:${vertical.toLowerCase().replace(/[\s\/&]/g, "-")}`);
+      if (servicio && servicio !== "Otro") tags.push(`svc:${servicio.toLowerCase().replace(/[\s\-]/g, "-")}`);
+      if (quality === "Alto") tags.push("datos-completos");
+      if (prioridad === "Alta") tags.push("prioridad-alta");
+      if (!email) tags.push("sin-email");
+      if (!telefono) tags.push("sin-telefono");
+      return tags;
+    }
+
+    function normalizar(str) {
+      return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
+    function getScoreColor(score) {
+      if (score >= 65) return "#22c55e";
+      if (score >= 45) return "#eab308";
+      return "#ef4444";
+    }
+
+    async function runReclassify() {
+      const status = document.getElementById("status");
+      const count = document.getElementById("count");
+      const btn = document.getElementById("runBtn");
+      const results = document.getElementById("results");
+
+      btn.disabled = true;
+      btn.textContent = "Procesando...";
+      status.textContent = "Cargando contactos de Firestore...\n";
+
+      try {
+        const snap = await getDocs(collection(db, "crm_contacts"));
+        const docs = snap.docs;
+        count.textContent = `${docs.length} contactos encontrados`;
+        status.textContent += `Encontrados ${docs.length} contactos\n\n`;
+
+        let mejorados = 0;
+        let sinCambios = 0;
+        const verticalCounts = {};
+        const prioridadCounts = {};
+        const servicioCounts = {};
+        const batchUpdates = [];
+        let batchCount = 0;
+        const BATCH_SIZE = 450;
+
+        for (const d of docs) {
+          const data = d.data();
+          const nombre = data.nombre || "";
+          const empresa = data.empresa || "";
+          const servicioOriginal = data.servicio || "";
+          const texto = normalizar(`${nombre} ${empresa} ${servicioOriginal}`);
+
+          const tipo = detectarTipoContacto(texto);
+          const vertical = detectarVertical(texto);
+          const servicio = detectarServicio(vertical);
+          const quality = calcularDataQuality(data);
+          const leadScore = calcularLeadScore(data, tipo, vertical, servicio, quality);
+          const prioridad = calcularPrioridad(leadScore, quality);
+          const tags = generarTags(tipo, vertical, servicio, prioridad, quality, data.email, data.telefono);
+          const motivo = `vertical: ${vertical} | servicio: ${servicio} | tipo: ${tipo} | prioridad: ${prioridad} | calidad: ${quality} | score: ${leadScore}`;
+
+          const update = {
+            tipo_contacto: tipo,
+            vertical: vertical,
+            servicio_potencial: servicio,
+            lead_score: leadScore,
+            prioridad: prioridad,
+            data_quality: quality,
+            tags: tags,
+            motivo_score: motivo,
+          };
+
+          let changed = false;
+          for (const [k, v] of Object.entries(update)) {
+            const old = data[k];
+            if (Array.isArray(v)) {
+              if (JSON.stringify(v) !== JSON.stringify(old || [])) { changed = true; break; }
+            } else if (v !== old) { changed = true; break; }
+          }
+
+          if (changed) {
+            batchUpdates.push(updateDoc(doc(db, "crm_contacts", d.id), update));
+            batchCount++;
+            mejorados++;
+          } else {
+            sinCambios++;
+          }
+
+          verticalCounts[vertical] = (verticalCounts[vertical] || 0) + 1;
+          prioridadCounts[prioridad] = (prioridadCounts[prioridad] || 0) + 1;
+          servicioCounts[servicio] = (servicioCounts[servicio] || 0) + 1;
+
+          if (batchCount >= BATCH_SIZE) {
+            status.textContent += `Enviando lote de ${batchCount} actualizaciones...\n`;
+            await Promise.all(batchUpdates);
+            batchUpdates.length = 0;
+            batchCount = 0;
+          }
+        }
+
+        if (batchUpdates.length > 0) {
+          status.textContent += `Enviando último lote de ${batchUpdates.length} actualizaciones...\n`;
+          await Promise.all(batchUpdates);
+        }
+
+        status.textContent += `\n✅ Completado: ${mejorados} actualizados, ${sinCambios} sin cambios\n\n`;
+        status.textContent += `📊 PRIORIDAD:\n`;
+        for (const [k, v] of Object.entries(prioridadCounts).sort((a, b) => b[1] - a[1])) {
+          status.textContent += `  ${k}: ${v}\n`;
+        }
+        status.textContent += `\n📊 VERTICAL:\n`;
+        for (const [k, v] of Object.entries(verticalCounts).sort((a, b) => b[1] - a[1])) {
+          status.textContent += `  ${k}: ${v}\n`;
+        }
+        status.textContent += `\n📊 SERVICIO POTENCIAL:\n`;
+        for (const [k, v] of Object.entries(servicioCounts).sort((a, b) => b[1] - a[1])) {
+          status.textContent += `  ${k}: ${v}\n`;
+        }
+
+        btn.textContent = "Re-clasificación completada";
+      } catch (error) {
+        status.textContent += `\n❌ Error: ${error.message}\n`;
+        btn.disabled = false;
+        btn.textContent = "Reintentar";
+      }
+    }
+
+    document.getElementById("runBtn").disabled = false;
+    document.getElementById("count").textContent = "Listo para re-clasificar";
+
+    window.runReclassify = runReclassify;
+  </script>
+</body>
+</html>

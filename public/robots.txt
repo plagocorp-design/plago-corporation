@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+
+# Rutas privadas: no aportan al índice y exponen superficie innecesaria
+Disallow: /academy/admin/
+
+# Rastreadores de IA — permitidos a propósito: aparecer en respuestas de
+# asistentes es hoy un canal de descubrimiento tan real como Google.
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://plago.co/sitemap.xml

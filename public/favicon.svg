@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="80" fill="#000000"/>
+  <text x="256" y="310" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="260" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="-8">Plago</text>
+  <path d="M 310 320 Q 330 355 350 320" stroke="#ff0033" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <text x="256" y="440" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="90" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="-2">C<tspan fill="#ff0033">o</tspan>rporation</text>
+</svg>

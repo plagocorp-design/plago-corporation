@@ -1,0 +1,412 @@
+{
+  ".claude/launch.json": {
+    "mtime": 1785191152.9739604,
+    "ast_hash": "c6483bc1974728bd166ff25f6efa08c4",
+    "semantic_hash": "c6483bc1974728bd166ff25f6efa08c4"
+  },
+  ".claude/settings.local.json": {
+    "mtime": 1785018200.2922015,
+    "ast_hash": "b298c349754267506f31a8de18f88d61",
+    "semantic_hash": "b298c349754267506f31a8de18f88d61"
+  },
+  ".opencode/opencode.json": {
+    "mtime": 1785242003.7405305,
+    "ast_hash": "f2ae21510d07365eb2bce8159272c7a0",
+    "semantic_hash": "f2ae21510d07365eb2bce8159272c7a0"
+  },
+  ".opencode/plugins/graphify.js": {
+    "mtime": 1785242003.7405305,
+    "ast_hash": "b33d000860642c6f4907a877e0387a21",
+    "semantic_hash": "b33d000860642c6f4907a877e0387a21"
+  },
+  "App.tsx": {
+    "mtime": 1785238325.6740294,
+    "ast_hash": "304209d26dc82501b2c2c136f0cbe7e7",
+    "semantic_hash": "304209d26dc82501b2c2c136f0cbe7e7"
+  },
+  "firebase.json": {
+    "mtime": 1785195176.203264,
+    "ast_hash": "bc01efdd043b87d3753e2c28deaea24e",
+    "semantic_hash": "bc01efdd043b87d3753e2c28deaea24e"
+  },
+  "firestore.indexes.json": {
+    "mtime": 1785195835.7117596,
+    "ast_hash": "6c1369bcee45fa3baebaaf77f2dc3ae3",
+    "semantic_hash": "6c1369bcee45fa3baebaaf77f2dc3ae3"
+  },
+  "hooks/useSpatialAudio.ts": {
+    "mtime": 1770134290.0,
+    "ast_hash": "488c8c23229869723874dbd74840f3ff",
+    "semantic_hash": "488c8c23229869723874dbd74840f3ff"
+  },
+  "index.tsx": {
+    "mtime": 1785238174.842603,
+    "ast_hash": "9320cdfc5f38bde72e0867e467a109ab",
+    "semantic_hash": "9320cdfc5f38bde72e0867e467a109ab"
+  },
+  "metadata.json": {
+    "mtime": 1770133868.0,
+    "ast_hash": "deb9532677352a55d42de478c5c72184",
+    "semantic_hash": "deb9532677352a55d42de478c5c72184"
+  },
+  "package.json": {
+    "mtime": 1785194787.4291906,
+    "ast_hash": "38a77a8d573f5a257a7ca81812f8a333",
+    "semantic_hash": "38a77a8d573f5a257a7ca81812f8a333"
+  },
+  "postcss.config.js": {
+    "mtime": 1785195007.253826,
+    "ast_hash": "c735540bb63936a123bc867d950c9f69",
+    "semantic_hash": "c735540bb63936a123bc867d950c9f69"
+  },
+  "public/manifest.json": {
+    "mtime": 1785088852.3579106,
+    "ast_hash": "350144cb42b713903f5aaa7c77052c64",
+    "semantic_hash": "350144cb42b713903f5aaa7c77052c64"
+  },
+  "scripts/generate-academy-courses.mjs": {
+    "mtime": 1785167518.3591073,
+    "ast_hash": "b0f8e170cf934e3de8302356b5e5cd7d",
+    "semantic_hash": "b0f8e170cf934e3de8302356b5e5cd7d"
+  },
+  "scripts/generate-sitemap.mjs": {
+    "mtime": 1785196028.0982826,
+    "ast_hash": "93b3d63fe983094ef5bb38bd92945ca1",
+    "semantic_hash": "93b3d63fe983094ef5bb38bd92945ca1"
+  },
+  "src/components/About.tsx": {
+    "mtime": 1770133868.0,
+    "ast_hash": "9587b4c7b6687c278032432a8d5b1ded",
+    "semantic_hash": "9587b4c7b6687c278032432a8d5b1ded"
+  },
+  "src/components/AiAssistant.tsx": {
+    "mtime": 1785087098.3280478,
+    "ast_hash": "d02ea34f54541e05ba96a1423435567d",
+    "semantic_hash": "d02ea34f54541e05ba96a1423435567d"
+  },
+  "src/components/AsistenteFloat.tsx": {
+    "mtime": 1785167406.807389,
+    "ast_hash": "8fcdecf586cca2d6390510d5f129921e",
+    "semantic_hash": "8fcdecf586cca2d6390510d5f129921e"
+  },
+  "src/components/AsistenteSection.tsx": {
+    "mtime": 1785192580.1577163,
+    "ast_hash": "c7d0cb7f8f22e3e555aadf4316428b1a",
+    "semantic_hash": "c7d0cb7f8f22e3e555aadf4316428b1a"
+  },
+  "src/components/ContactForm.tsx": {
+    "mtime": 1785192505.1764627,
+    "ast_hash": "5acf4fbdc1f8fb731b52eed9b8fdf6eb",
+    "semantic_hash": "5acf4fbdc1f8fb731b52eed9b8fdf6eb"
+  },
+  "src/components/Footer.tsx": {
+    "mtime": 1785196533.8169057,
+    "ast_hash": "81307384d527953d622089d35981c944",
+    "semantic_hash": "81307384d527953d622089d35981c944"
+  },
+  "src/components/Hero.tsx": {
+    "mtime": 1785168399.898398,
+    "ast_hash": "343bd31c4ec8e0932a26c5567725c0f3",
+    "semantic_hash": "343bd31c4ec8e0932a26c5567725c0f3"
+  },
+  "src/components/History.tsx": {
+    "mtime": 1785192659.7933447,
+    "ast_hash": "7e02e54bba4ed9d79cd5bf5b6ea4c3bd",
+    "semantic_hash": "7e02e54bba4ed9d79cd5bf5b6ea4c3bd"
+  },
+  "src/components/Navbar.tsx": {
+    "mtime": 1785196013.8033419,
+    "ast_hash": "316ec70d5610bd6d1244bf777ce9a84d",
+    "semantic_hash": "316ec70d5610bd6d1244bf777ce9a84d"
+  },
+  "src/components/Philosophy.tsx": {
+    "mtime": 1785087064.977013,
+    "ast_hash": "a40ece28e58d099653b1fc6ddbe33c66",
+    "semantic_hash": "a40ece28e58d099653b1fc6ddbe33c66"
+  },
+  "src/components/PoliticalBanner.tsx": {
+    "mtime": 1785116651.9361165,
+    "ast_hash": "092ebe88a626087f01c97275b0562193",
+    "semantic_hash": "092ebe88a626087f01c97275b0562193"
+  },
+  "src/components/Portfolio.tsx": {
+    "mtime": 1770133868.0,
+    "ast_hash": "a5873e8a3c19d464f9a343c1734b84af",
+    "semantic_hash": "a5873e8a3c19d464f9a343c1734b84af"
+  },
+  "src/components/Process.tsx": {
+    "mtime": 1770133868.0,
+    "ast_hash": "637c7e1fb71bb91bf904d9ad0eef5e12",
+    "semantic_hash": "637c7e1fb71bb91bf904d9ad0eef5e12"
+  },
+  "src/components/Services.tsx": {
+    "mtime": 1785196525.9634216,
+    "ast_hash": "0cdb52e4f15b084143e5b098d29fc556",
+    "semantic_hash": "0cdb52e4f15b084143e5b098d29fc556"
+  },
+  "src/components/TechStack.tsx": {
+    "mtime": 1770133868.0,
+    "ast_hash": "b60f7a47878c1a92288269affbb9142c",
+    "semantic_hash": "b60f7a47878c1a92288269affbb9142c"
+  },
+  "src/components/Testimonials.tsx": {
+    "mtime": 1785167449.5985005,
+    "ast_hash": "4a45a79de47bb540b910abf27fff026a",
+    "semantic_hash": "4a45a79de47bb540b910abf27fff026a"
+  },
+  "src/components/WhatsAppFloat.tsx": {
+    "mtime": 1785116642.6353621,
+    "ast_hash": "54f07f8036ffbdcd4fb29c578ae78224",
+    "semantic_hash": "54f07f8036ffbdcd4fb29c578ae78224"
+  },
+  "src/components/WhyUs.tsx": {
+    "mtime": 1785087069.432542,
+    "ast_hash": "aae590cac3a031963601d4581544f5a0",
+    "semantic_hash": "aae590cac3a031963601d4581544f5a0"
+  },
+  "src/components/academy/AdminPanel.tsx": {
+    "mtime": 1785116966.4178698,
+    "ast_hash": "7240f94a8a1cd5f9ae5cbd8798544c81",
+    "semantic_hash": "7240f94a8a1cd5f9ae5cbd8798544c81"
+  },
+  "src/components/academy/CourseCertificate.tsx": {
+    "mtime": 1785116979.6290095,
+    "ast_hash": "966ed9fc74cd0cf77ee21f7bf5825102",
+    "semantic_hash": "966ed9fc74cd0cf77ee21f7bf5825102"
+  },
+  "src/components/academy/CourseIllustration.tsx": {
+    "mtime": 1785116876.2639692,
+    "ast_hash": "52858459e1938fe85031d9e8f51ee60d",
+    "semantic_hash": "52858459e1938fe85031d9e8f51ee60d"
+  },
+  "src/components/academy/LessonContent.tsx": {
+    "mtime": 1785116876.26751,
+    "ast_hash": "e8d20618791a6118759cf1079add037e",
+    "semantic_hash": "e8d20618791a6118759cf1079add037e"
+  },
+  "src/components/academy/LessonQuiz.tsx": {
+    "mtime": 1785116876.2685087,
+    "ast_hash": "dddda1a18b550e1f0f6296366b0f4122",
+    "semantic_hash": "dddda1a18b550e1f0f6296366b0f4122"
+  },
+  "src/components/academy/RegistrationForm.tsx": {
+    "mtime": 1785116954.7469504,
+    "ast_hash": "cb992379d6b137cf490e1668179e395e",
+    "semantic_hash": "cb992379d6b137cf490e1668179e395e"
+  },
+  "src/components/academy/WaitlistForm.tsx": {
+    "mtime": 1785116986.3756971,
+    "ast_hash": "a47f1fab2c066fb35afb5e58495b6001",
+    "semantic_hash": "a47f1fab2c066fb35afb5e58495b6001"
+  },
+  "src/components/ui/CustomCursor.tsx": {
+    "mtime": 1770701653.0,
+    "ast_hash": "e615ad7b4f8678e78382a15c8bd1c190",
+    "semantic_hash": "e615ad7b4f8678e78382a15c8bd1c190"
+  },
+  "src/components/ui/FadeIn.tsx": {
+    "mtime": 1770133868.0,
+    "ast_hash": "942515cf076d6e280cab7590ae750fa1",
+    "semantic_hash": "942515cf076d6e280cab7590ae750fa1"
+  },
+  "src/components/ui/GlitchText.tsx": {
+    "mtime": 1770135484.0,
+    "ast_hash": "41b49444f88dcabf92845ac7cdc05c50",
+    "semantic_hash": "41b49444f88dcabf92845ac7cdc05c50"
+  },
+  "src/components/ui/HolographicParticles.tsx": {
+    "mtime": 1785168396.3201997,
+    "ast_hash": "27b6f6d276ea919e1d57fb7436635bae",
+    "semantic_hash": "27b6f6d276ea919e1d57fb7436635bae"
+  },
+  "src/components/ui/Modal.tsx": {
+    "mtime": 1770133868.0,
+    "ast_hash": "aa0bbc1666fe7ba11906f1b6c2ee3f1c",
+    "semantic_hash": "aa0bbc1666fe7ba11906f1b6c2ee3f1c"
+  },
+  "src/components/ui/Preloader.tsx": {
+    "mtime": 1785192692.0925264,
+    "ast_hash": "f1ea931939eade5251a52de7ed854ed9",
+    "semantic_hash": "f1ea931939eade5251a52de7ed854ed9"
+  },
+  "src/components/ui/ScrollProgress.tsx": {
+    "mtime": 1770133868.0,
+    "ast_hash": "b8e746dd03e0c2a81487e41f2d2caf7b",
+    "semantic_hash": "b8e746dd03e0c2a81487e41f2d2caf7b"
+  },
+  "src/context/AuthContext.tsx": {
+    "mtime": 1785116935.624392,
+    "ast_hash": "7050a28f6e0453af3848285b5e10ffba",
+    "semantic_hash": "7050a28f6e0453af3848285b5e10ffba"
+  },
+  "src/data/blog.ts": {
+    "mtime": 1785116759.5282824,
+    "ast_hash": "14583e2a9e41d4d4fbb9affc13beac28",
+    "semantic_hash": "14583e2a9e41d4d4fbb9affc13beac28"
+  },
+  "src/data/ciudades.ts": {
+    "mtime": 1785169401.5860438,
+    "ast_hash": "801c6885e730364158626f039adffb6f",
+    "semantic_hash": "801c6885e730364158626f039adffb6f"
+  },
+  "src/data/courses/emprendedores-ia-redes.ts": {
+    "mtime": 1785167776.7875166,
+    "ast_hash": "b703c713076f332c26474ea30cc14ae3",
+    "semantic_hash": "b703c713076f332c26474ea30cc14ae3"
+  },
+  "src/data/courses/helpers.ts": {
+    "mtime": 1785089748.8808074,
+    "ast_hash": "200f88b42fcf0a3b709eabb010575f95",
+    "semantic_hash": "200f88b42fcf0a3b709eabb010575f95"
+  },
+  "src/data/courses/index.ts": {
+    "mtime": 1785167776.7998421,
+    "ast_hash": "cb76aa918372ad1af5e42ca777c9e39c",
+    "semantic_hash": "cb76aa918372ad1af5e42ca777c9e39c"
+  },
+  "src/data/courses/oficinistas-ia-productividad.ts": {
+    "mtime": 1785167776.798326,
+    "ast_hash": "817af8f34642cc13e5fb06d9a678ff97",
+    "semantic_hash": "817af8f34642cc13e5fb06d9a678ff97"
+  },
+  "src/data/milestones.ts": {
+    "mtime": 1785117225.1155722,
+    "ast_hash": "e28aa51bfd0111d40084d4dc43a3ebde",
+    "semantic_hash": "e28aa51bfd0111d40084d4dc43a3ebde"
+  },
+  "src/data/servicios-detalle.ts": {
+    "mtime": 1785196609.6296127,
+    "ast_hash": "87af6ffce9b83e18cd4b96900b3e8235",
+    "semantic_hash": "87af6ffce9b83e18cd4b96900b3e8235"
+  },
+  "src/data/servicios.ts": {
+    "mtime": 1785196504.150218,
+    "ast_hash": "29182b6aab52912f3431fa55f654f0cd",
+    "semantic_hash": "29182b6aab52912f3431fa55f654f0cd"
+  },
+  "src/data/terms.ts": {
+    "mtime": 1785167966.6028323,
+    "ast_hash": "e06d39772df0fff4cbad784abf675b02",
+    "semantic_hash": "e06d39772df0fff4cbad784abf675b02"
+  },
+  "src/data/zonas.ts": {
+    "mtime": 1785170099.9387434,
+    "ast_hash": "e4e64ab2e3d7c9a95aae32770c578f98",
+    "semantic_hash": "e4e64ab2e3d7c9a95aae32770c578f98"
+  },
+  "src/firebase.ts": {
+    "mtime": 1785195092.4479558,
+    "ast_hash": "c8f7ea6aeef5ff372e3741affc0e7430",
+    "semantic_hash": "c8f7ea6aeef5ff372e3741affc0e7430"
+  },
+  "src/hooks/useCourseProgress.ts": {
+    "mtime": 1785089748.8946316,
+    "ast_hash": "00af08f8d52125f66cd58481a5b66739",
+    "semantic_hash": "00af08f8d52125f66cd58481a5b66739"
+  },
+  "src/pages/Academy.tsx": {
+    "mtime": 1785167568.158986,
+    "ast_hash": "4fb62992f51dcf00a6d32559b462c4cc",
+    "semantic_hash": "4fb62992f51dcf00a6d32559b462c4cc"
+  },
+  "src/pages/BancoConocimiento.tsx": {
+    "mtime": 1785167391.0010543,
+    "ast_hash": "97ab4ca92f70b8b15802f9bf68266920",
+    "semantic_hash": "97ab4ca92f70b8b15802f9bf68266920"
+  },
+  "src/pages/Blog.tsx": {
+    "mtime": 1785167391.0045033,
+    "ast_hash": "5d8dc6288246ba629c910bedcf884e97",
+    "semantic_hash": "5d8dc6288246ba629c910bedcf884e97"
+  },
+  "src/pages/BlogArticle.tsx": {
+    "mtime": 1785169605.360053,
+    "ast_hash": "62cba2c60089701fa59e6f2f487a35e8",
+    "semantic_hash": "62cba2c60089701fa59e6f2f487a35e8"
+  },
+  "src/pages/CourseDetail.tsx": {
+    "mtime": 1785167992.6019268,
+    "ast_hash": "f3321232c74391b2786a16d9dc9c9bd4",
+    "semantic_hash": "f3321232c74391b2786a16d9dc9c9bd4"
+  },
+  "src/pages/CourseLearn.tsx": {
+    "mtime": 1785167994.532177,
+    "ast_hash": "f3a4595fd857aefa643f1e9608142c7f",
+    "semantic_hash": "f3a4595fd857aefa643f1e9608142c7f"
+  },
+  "src/pages/NotFound.tsx": {
+    "mtime": 1785167391.0190759,
+    "ast_hash": "e5ce13f3ddff51c355ef5f60d7e7c687",
+    "semantic_hash": "e5ce13f3ddff51c355ef5f60d7e7c687"
+  },
+  "src/pages/ServicioCiudad.tsx": {
+    "mtime": 1785169453.0162702,
+    "ast_hash": "46d2a5a86d2219d798c9712967cdc6da",
+    "semantic_hash": "46d2a5a86d2219d798c9712967cdc6da"
+  },
+  "src/pages/ServicioPage.tsx": {
+    "mtime": 1785170156.3731308,
+    "ast_hash": "e52fcbe00b1754c2ffc861bc1944d802",
+    "semantic_hash": "e52fcbe00b1754c2ffc861bc1944d802"
+  },
+  "src/pages/Servicios.tsx": {
+    "mtime": 1785191060.1853416,
+    "ast_hash": "814a9641cc47150e26f525ab96255be0",
+    "semantic_hash": "814a9641cc47150e26f525ab96255be0"
+  },
+  "src/pages/Trayectoria.tsx": {
+    "mtime": 1785192637.2435935,
+    "ast_hash": "856bb17ace6b88626857e43489121b67",
+    "semantic_hash": "856bb17ace6b88626857e43489121b67"
+  },
+  "src/pages/ZonaPage.tsx": {
+    "mtime": 1785170205.162596,
+    "ast_hash": "1b15807fc89a8b927725eb40f03e564f",
+    "semantic_hash": "1b15807fc89a8b927725eb40f03e564f"
+  },
+  "src/pages/Zonas.tsx": {
+    "mtime": 1785170236.8224258,
+    "ast_hash": "bd14a7da455dde0906493c5526ea8f5c",
+    "semantic_hash": "bd14a7da455dde0906493c5526ea8f5c"
+  },
+  "src/seo/Seo.tsx": {
+    "mtime": 1785169235.2714076,
+    "ast_hash": "57aa3d2b3342d647d1f9f6a6d8e49b61",
+    "semantic_hash": "57aa3d2b3342d647d1f9f6a6d8e49b61"
+  },
+  "src/seo/schema.ts": {
+    "mtime": 1785169222.745655,
+    "ast_hash": "2f097ff7800d07ae367431e4ee7f3b78",
+    "semantic_hash": "2f097ff7800d07ae367431e4ee7f3b78"
+  },
+  "src/seo/site.ts": {
+    "mtime": 1785169199.38386,
+    "ast_hash": "2d8e9c70387d5af5597629175b3e5735",
+    "semantic_hash": "2d8e9c70387d5af5597629175b3e5735"
+  },
+  "src/types/academy.ts": {
+    "mtime": 1785089748.8776891,
+    "ast_hash": "f0f3f591aa714e8f1257b39013b19732",
+    "semantic_hash": "f0f3f591aa714e8f1257b39013b19732"
+  },
+  "tailwind.config.js": {
+    "mtime": 1785195001.9968548,
+    "ast_hash": "afbe03308a1013961ca8b15f0603dc86",
+    "semantic_hash": "afbe03308a1013961ca8b15f0603dc86"
+  },
+  "tsconfig.json": {
+    "mtime": 1785195097.6100564,
+    "ast_hash": "a4739b3039242a3cfa5221cc67184592",
+    "semantic_hash": "a4739b3039242a3cfa5221cc67184592"
+  },
+  "vercel.json": {
+    "mtime": 1785086963.0717857,
+    "ast_hash": "e05da54565dd0a66eccf2c790c8a251c",
+    "semantic_hash": "e05da54565dd0a66eccf2c790c8a251c"
+  },
+  "vite.config.ts": {
+    "mtime": 1785194797.63424,
+    "ast_hash": "07ff09476fb246b1e8c8d96eba2e59dc",
+    "semantic_hash": "07ff09476fb246b1e8c8d96eba2e59dc"
+  }
+}

@@ -1,0 +1,577 @@
+{
+  "communities": {
+    "0": [
+      "app_homepage",
+      "src_components_footer",
+      "src_components_footer_footer",
+      "src_data_ciudades",
+      "src_data_ciudades_ciudad",
+      "src_data_ciudades_ciudades",
+      "src_data_ciudades_getciudad",
+      "src_data_servicios",
+      "src_data_servicios_detalle_getdetalle",
+      "src_data_servicios_getservicio",
+      "src_data_servicios_servicio",
+      "src_data_servicios_servicios",
+      "src_data_zonas",
+      "src_data_zonas_ciudades_zona",
+      "src_data_zonas_getzona",
+      "src_data_zonas_localidades_bogota",
+      "src_data_zonas_zona",
+      "src_data_zonas_zonas",
+      "src_pages_serviciociudad",
+      "src_pages_serviciociudad_serviciociudad",
+      "src_pages_serviciopage",
+      "src_pages_serviciopage_serviciopage",
+      "src_pages_servicios",
+      "src_pages_servicios_servicios",
+      "src_pages_trayectoria",
+      "src_pages_trayectoria_trayectoria",
+      "src_pages_zonapage",
+      "src_pages_zonapage_zonapage",
+      "src_pages_zonas",
+      "src_pages_zonas_zonas",
+      "src_seo_schema",
+      "src_seo_schema_breadcrumbs",
+      "src_seo_schema_course",
+      "src_seo_schema_faq",
+      "src_seo_schema_graph",
+      "src_seo_schema_organization",
+      "src_seo_schema_service",
+      "src_seo_schema_website",
+      "src_seo_seo",
+      "src_seo_seo_props",
+      "src_seo_seo_seo",
+      "src_seo_site",
+      "src_seo_site_abs",
+      "src_seo_site_site"
+    ],
+    "1": [
+      "src_components_academy_courseillustration",
+      "src_components_academy_courseillustration_courseillustration",
+      "src_components_academy_courseillustration_grid",
+      "src_components_academy_courseillustration_illustrations",
+      "src_components_academy_courseillustration_props",
+      "src_components_academy_lessoncontent",
+      "src_components_academy_lessoncontent_lessoncontent",
+      "src_components_academy_lessoncontent_props",
+      "src_components_academy_lessonquiz",
+      "src_components_academy_lessonquiz_lessonquiz",
+      "src_components_academy_lessonquiz_props",
+      "src_data_courses_emprendedores_ia_redes",
+      "src_data_courses_emprendedores_ia_redes_emprendedorescourse",
+      "src_data_courses_helpers",
+      "src_data_courses_helpers_h",
+      "src_data_courses_helpers_ill",
+      "src_data_courses_helpers_list",
+      "src_data_courses_helpers_p",
+      "src_data_courses_helpers_prompt",
+      "src_data_courses_helpers_q",
+      "src_data_courses_helpers_standardlessonquiz",
+      "src_data_courses_helpers_tip",
+      "src_data_courses_index",
+      "src_data_courses_index_all_courses",
+      "src_data_courses_index_getacademycatalog",
+      "src_data_courses_index_getcoursebyid",
+      "src_data_courses_index_iaprivadagratis",
+      "src_data_courses_index_id_aliases",
+      "src_data_courses_oficinistas_ia_productividad",
+      "src_data_courses_oficinistas_ia_productividad_oficinistascourse",
+      "src_hooks_usecourseprogress",
+      "src_hooks_usecourseprogress_defaultprogress",
+      "src_hooks_usecourseprogress_usecourseprogress",
+      "src_pages_courselearn",
+      "src_pages_courselearn_courselearn",
+      "src_pages_courselearn_view",
+      "src_types_academy",
+      "src_types_academy_contentblock",
+      "src_types_academy_course",
+      "src_types_academy_coursemodule",
+      "src_types_academy_courseprogress",
+      "src_types_academy_illustrationkey",
+      "src_types_academy_lesson",
+      "src_types_academy_quizquestion"
+    ],
+    "2": [
+      "app",
+      "app_academy",
+      "app_adminroute",
+      "app_app",
+      "app_bancoconocimiento",
+      "app_blog",
+      "app_blogarticle",
+      "app_coursedetail",
+      "app_courselearn",
+      "app_notfound",
+      "app_routefallback",
+      "app_serviciociudad",
+      "app_serviciopage",
+      "app_servicios",
+      "app_trayectoria",
+      "index",
+      "index_root",
+      "index_rootelement",
+      "src_components_asistentefloat",
+      "src_components_asistentefloat_asistentefloat",
+      "src_components_hero",
+      "src_components_hero_hero",
+      "src_components_navbar",
+      "src_components_navbar_anchorlinks",
+      "src_components_navbar_dropdown",
+      "src_components_navbar_navbar",
+      "src_components_navbar_routelinks",
+      "src_components_philosophy",
+      "src_components_philosophy_philosophy",
+      "src_components_techstack",
+      "src_components_techstack_techstack",
+      "src_components_ui_customcursor",
+      "src_components_ui_customcursor_customcursor",
+      "src_components_ui_glitchtext",
+      "src_components_ui_glitchtext_glitchtext",
+      "src_components_ui_glitchtext_glitchtextprops",
+      "src_components_ui_preloader",
+      "src_components_ui_preloader_preloader",
+      "src_components_ui_preloader_preloaderprops",
+      "src_components_ui_scrollprogress",
+      "src_components_ui_scrollprogress_scrollprogress",
+      "src_components_whatsappfloat",
+      "src_components_whatsappfloat_whatsappfloat"
+    ],
+    "3": [
+      "src_components_about",
+      "src_components_about_about",
+      "src_components_asistentesection",
+      "src_components_asistentesection_asistentesection",
+      "src_components_asistentesection_beneficios",
+      "src_components_asistentesection_chips",
+      "src_components_asistentesection_hay_ia",
+      "src_components_asistentesection_msg",
+      "src_components_history",
+      "src_components_history_destacados",
+      "src_components_history_history",
+      "src_components_politicalbanner",
+      "src_components_politicalbanner_politicalbanner",
+      "src_components_portfolio",
+      "src_components_portfolio_portfolio",
+      "src_components_process",
+      "src_components_process_process",
+      "src_components_services",
+      "src_components_services_iconos",
+      "src_components_services_services",
+      "src_components_testimonials",
+      "src_components_testimonials_testimonials",
+      "src_components_ui_fadein",
+      "src_components_ui_fadein_fadein",
+      "src_components_ui_fadein_fadeinprops",
+      "src_components_ui_modal",
+      "src_components_ui_modal_modal",
+      "src_components_ui_modal_modalprops",
+      "src_components_whyus",
+      "src_components_whyus_whyus",
+      "src_data_milestones",
+      "src_data_milestones_milestone",
+      "src_data_milestones_milestones"
+    ],
+    "4": [
+      "firebase",
+      "framer_motion",
+      "google_genai",
+      "lucide_react",
+      "package",
+      "package_dependencies",
+      "package_dependencies_firebase",
+      "package_dependencies_framer_motion",
+      "package_dependencies_google_genai",
+      "package_dependencies_lucide_react",
+      "package_dependencies_react",
+      "package_dependencies_react_dom",
+      "package_dependencies_react_router_dom",
+      "package_name",
+      "package_private",
+      "package_scripts",
+      "package_scripts_build",
+      "package_scripts_dev",
+      "package_scripts_gen_courses",
+      "package_scripts_gen_sitemap",
+      "package_scripts_prebuild",
+      "package_scripts_preview",
+      "package_scripts_typecheck",
+      "package_type",
+      "package_version",
+      "react",
+      "react_dom",
+      "react_router_dom"
+    ],
+    "5": [
+      "src_components_academy_adminpanel",
+      "src_components_academy_adminpanel_adminpanel",
+      "src_components_academy_adminpanel_props",
+      "src_components_academy_adminpanel_registro",
+      "src_components_academy_coursecertificate",
+      "src_components_academy_coursecertificate_coursecertificate",
+      "src_components_academy_coursecertificate_props",
+      "src_components_academy_registrationform",
+      "src_components_academy_registrationform_props",
+      "src_components_academy_registrationform_registrationform",
+      "src_components_contactform",
+      "src_components_contactform_contactform",
+      "src_components_contactform_estado",
+      "src_components_contactform_misiones",
+      "src_context_authcontext",
+      "src_context_authcontext_authcontext",
+      "src_context_authcontext_authprovider",
+      "src_context_authcontext_authvalue",
+      "src_context_authcontext_useauth",
+      "src_firebase",
+      "src_firebase_config",
+      "src_firebase_db",
+      "src_firebase_isfirebaseconfigured",
+      "src_pages_coursedetail",
+      "src_pages_coursedetail_coursedetail"
+    ],
+    "6": [
+      "scripts_generate_academy_courses",
+      "scripts_generate_academy_courses_blocks",
+      "scripts_generate_academy_courses_dirname",
+      "scripts_generate_academy_courses_empfinalexam",
+      "scripts_generate_academy_courses_emplessonmeta",
+      "scripts_generate_academy_courses_emplessons",
+      "scripts_generate_academy_courses_empmodules",
+      "scripts_generate_academy_courses_emprendedorescourse",
+      "scripts_generate_academy_courses_h",
+      "scripts_generate_academy_courses_ill",
+      "scripts_generate_academy_courses_lesson",
+      "scripts_generate_academy_courses_list",
+      "scripts_generate_academy_courses_oficinistascourse",
+      "scripts_generate_academy_courses_ofifinalexam",
+      "scripts_generate_academy_courses_ofilessonmeta",
+      "scripts_generate_academy_courses_ofilessons",
+      "scripts_generate_academy_courses_ofimodules",
+      "scripts_generate_academy_courses_outdir",
+      "scripts_generate_academy_courses_p",
+      "scripts_generate_academy_courses_prompt",
+      "scripts_generate_academy_courses_quiz",
+      "scripts_generate_academy_courses_serializecourse",
+      "scripts_generate_academy_courses_tip"
+    ],
+    "7": [
+      "ref_dom",
+      "ref_dom_iterable",
+      "ref_es2022",
+      "ref_node",
+      "ref_vite_client",
+      "tsconfig",
+      "tsconfig_compileroptions",
+      "tsconfig_compileroptions_allowimportingtsextensions",
+      "tsconfig_compileroptions_allowjs",
+      "tsconfig_compileroptions_experimentaldecorators",
+      "tsconfig_compileroptions_isolatedmodules",
+      "tsconfig_compileroptions_jsx",
+      "tsconfig_compileroptions_lib",
+      "tsconfig_compileroptions_module",
+      "tsconfig_compileroptions_moduledetection",
+      "tsconfig_compileroptions_moduleresolution",
+      "tsconfig_compileroptions_noemit",
+      "tsconfig_compileroptions_paths",
+      "tsconfig_compileroptions_skiplibcheck",
+      "tsconfig_compileroptions_target",
+      "tsconfig_compileroptions_types",
+      "tsconfig_compileroptions_usedefineforclassfields"
+    ],
+    "8": [
+      "autoprefixer",
+      "package_devdependencies",
+      "package_devdependencies_autoprefixer",
+      "package_devdependencies_postcss",
+      "package_devdependencies_tailwindcss",
+      "package_devdependencies_types_node",
+      "package_devdependencies_types_react",
+      "package_devdependencies_types_react_dom",
+      "package_devdependencies_typescript",
+      "package_devdependencies_vite",
+      "package_devdependencies_vitejs_plugin_react",
+      "postcss",
+      "tailwindcss",
+      "types_node",
+      "types_react",
+      "types_react_dom",
+      "typescript",
+      "vite",
+      "vitejs_plugin_react"
+    ],
+    "9": [
+      "scripts_generate_sitemap",
+      "scripts_generate_sitemap_add",
+      "scripts_generate_sitemap_blogslugs",
+      "scripts_generate_sitemap_ciudades",
+      "scripts_generate_sitemap_cursos",
+      "scripts_generate_sitemap_dirname",
+      "scripts_generate_sitemap_hoy",
+      "scripts_generate_sitemap_posts",
+      "scripts_generate_sitemap_root",
+      "scripts_generate_sitemap_servicios",
+      "scripts_generate_sitemap_slugs",
+      "scripts_generate_sitemap_urls"
+    ],
+    "10": [
+      "src_data_blog",
+      "src_data_blog_blogpost",
+      "src_data_blog_blogposts",
+      "src_data_blog_getadjacentposts",
+      "src_data_blog_getpostbyslug",
+      "src_pages_blog",
+      "src_pages_blog_blog",
+      "src_pages_blogarticle",
+      "src_pages_blogarticle_blogarticle",
+      "src_seo_schema_article",
+      "src_seo_schema_person"
+    ],
+    "11": [
+      "public_manifest",
+      "public_manifest_background_color",
+      "public_manifest_description",
+      "public_manifest_display",
+      "public_manifest_icons",
+      "public_manifest_name",
+      "public_manifest_short_name",
+      "public_manifest_start_url",
+      "public_manifest_theme_color"
+    ],
+    "12": [
+      "src_components_aiassistant",
+      "src_components_aiassistant_aiassistant",
+      "src_components_aiassistant_createblob",
+      "src_components_aiassistant_decode",
+      "src_components_aiassistant_decodeaudiodata",
+      "src_components_aiassistant_navigatefunction"
+    ],
+    "13": [
+      "vercel",
+      "vercel_buildcommand",
+      "vercel_headers",
+      "vercel_outputdirectory",
+      "vercel_rewrites",
+      "vercel_schema"
+    ],
+    "14": [
+      "src_data_servicios_detalle",
+      "src_data_servicios_detalle_detalle",
+      "src_data_servicios_detalle_detalleservicio",
+      "src_data_servicios_detalle_plan",
+      "src_data_servicios_detalle_proceso_base"
+    ],
+    "15": [
+      "src_data_terms",
+      "src_data_terms_term",
+      "src_data_terms_terms",
+      "src_pages_bancoconocimiento",
+      "src_pages_bancoconocimiento_bancoconocimiento"
+    ],
+    "16": [
+      "src_components_academy_waitlistform",
+      "src_components_academy_waitlistform_waitlistform",
+      "src_pages_academy",
+      "src_pages_academy_academy"
+    ],
+    "17": [
+      "hooks_usespatialaudio",
+      "hooks_usespatialaudio_spatialsound",
+      "hooks_usespatialaudio_usespatialaudio"
+    ],
+    "18": [
+      "opencode_plugins_graphify",
+      "opencode_plugins_graphify_graphifyplugin",
+      "opencode_plugins_graphify_rationale_4"
+    ],
+    "19": [
+      "src_components_ui_holographicparticles",
+      "src_components_ui_holographicparticles_holographicparticles",
+      "src_components_ui_holographicparticles_particle"
+    ],
+    "20": [
+      "src_pages_notfound",
+      "src_pages_notfound_notfound"
+    ],
+    "21": [
+      "postcss_config"
+    ],
+    "22": [
+      "tailwind_config"
+    ],
+    "23": [
+      "vite_config"
+    ]
+  },
+  "cohesion": {
+    "0": 0.15010570824524314,
+    "1": 0.07399577167019028,
+    "2": 0.053156146179401995,
+    "3": 0.07954545454545454,
+    "4": 0.07142857142857142,
+    "5": 0.1,
+    "6": 0.08695652173913043,
+    "7": 0.09090909090909091,
+    "8": 0.10526315789473684,
+    "9": 0.16666666666666666,
+    "10": 0.3090909090909091,
+    "11": 0.2222222222222222,
+    "12": 0.5333333333333333,
+    "13": 0.3333333333333333,
+    "14": 0.4,
+    "15": 0.5,
+    "16": 0.6666666666666666,
+    "17": 1.0,
+    "18": 0.6666666666666666,
+    "19": 0.6666666666666666,
+    "20": 1.0,
+    "21": 1.0,
+    "22": 1.0,
+    "23": 1.0
+  },
+  "gods": [
+    {
+      "id": "src_seo_schema_organization",
+      "label": "organization()",
+      "degree": 17
+    },
+    {
+      "id": "src_seo_schema_graph",
+      "label": "graph()",
+      "degree": 17
+    },
+    {
+      "id": "tsconfig_compileroptions",
+      "label": "compilerOptions",
+      "degree": 16
+    },
+    {
+      "id": "src_seo_schema_breadcrumbs",
+      "label": "breadcrumbs()",
+      "degree": 15
+    },
+    {
+      "id": "src_components_ui_fadein_fadein",
+      "label": "FadeIn()",
+      "degree": 11
+    },
+    {
+      "id": "src_seo_site_site",
+      "label": "SITE",
+      "degree": 10
+    },
+    {
+      "id": "src_seo_schema_faq",
+      "label": "faq()",
+      "degree": 9
+    },
+    {
+      "id": "package_scripts",
+      "label": "scripts",
+      "degree": 8
+    },
+    {
+      "id": "src_pages_blogarticle_blogarticle",
+      "label": "BlogArticle()",
+      "degree": 8
+    },
+    {
+      "id": "src_pages_serviciociudad_serviciociudad",
+      "label": "ServicioCiudad()",
+      "degree": 8
+    }
+  ],
+  "surprises": [
+    {
+      "source": "HomePage()",
+      "target": "person()",
+      "source_files": [
+        "App.tsx",
+        "src/seo/schema.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "HomePage()",
+      "target": "faq()",
+      "source_files": [
+        "App.tsx",
+        "src/seo/schema.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories"
+    },
+    {
+      "source": "HomePage()",
+      "target": "graph()",
+      "source_files": [
+        "App.tsx",
+        "src/seo/schema.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories"
+    },
+    {
+      "source": "HomePage()",
+      "target": "organization()",
+      "source_files": [
+        "App.tsx",
+        "src/seo/schema.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories"
+    },
+    {
+      "source": "HomePage()",
+      "target": "website()",
+      "source_files": [
+        "App.tsx",
+        "src/seo/schema.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `organization()` connect `schema.ts` to `App.tsx`, `BlogArticle.tsx`?",
+      "why": "High betweenness centrality (0.021) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `graph()` connect `schema.ts` to `App.tsx`, `BlogArticle.tsx`?",
+      "why": "High betweenness centrality (0.021) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `devDependencies` connect `devDependencies` to `dependencies`?",
+      "why": "High betweenness centrality (0.010) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `Academy`, `CourseDetail`, `CourseLearn` to the rest of the system?",
+      "why": "132 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `academy.ts` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.07399577167019028 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `App.tsx` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.053156146179401995 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `FadeIn.tsx` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.07954545454545454 - nodes in this community are weakly interconnected."
+    }
+  ]
+}

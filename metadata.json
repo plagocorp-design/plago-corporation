@@ -1,0 +1,7 @@
+{
+  "name": "Plago Corporation",
+  "description": "High-tech digital transformation agency landing page featuring futuristic UI/UX.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

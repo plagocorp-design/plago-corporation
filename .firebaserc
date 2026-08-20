@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "plagocorpco",
+    "plago": "plagocorpco"
+  },
+  "targets": {},
+  "etags": {}
+}

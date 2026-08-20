@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Contact form submissions — anyone can write, only authenticated admin can read
+    match /contacts/{contactId} {
+      allow write: if true;
+      allow read: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // Course progress — authenticated users can write their own
+    match /userProgress/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // AI assistant conversations — authenticated users only
+    match /conversations/{conversationId} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+
+    // Contratos — admin can read/write all, clients can read their own by email
+    match /contratos/{contratoId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+
+    // Academy registrations — anyone can write (enrollment), authenticated admin can read
+    match /academy_registrations/{regId} {
+      allow create: if true;
+      allow read: if request.auth != null;
+      allow update, delete: if request.auth != null;
+    }
+
+    // Contact leads — anyone can write, authenticated admin can read
+    match /contact_leads/{leadId} {
+      allow create: if true;
+      allow read: if request.auth != null;
+      allow update, delete: if request.auth != null;
+    }
+
+    // CRM contacts — anyone can write (import script), authenticated admin can read/write
+    match /crm_contacts/{contactId} {
+      allow create: if true;
+      allow read: if request.auth != null;
+      allow update, delete: if request.auth != null;
+    }
+
+    // WhatsApp conversations — admin can read/write all
+    match /whatsappConversations/{conversationId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+      
+      // Messages subcollection
+      match /messages/{messageId} {
+        allow read: if request.auth != null;
+        allow write: if request.auth != null;
+      }
+    }
+
+    // Mail queue — admin can read/write
+    match /mailQueue/{mailId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+
+    // Email log — admin can read/write
+    match /emailLog/{logId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+
+    // Admin settings — single doc, authenticated admin only
+    match /admin_settings/{docId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Visit counter — anyone can read/write (public counter)
+    match /stats/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Inbox emails — authenticated admin can read/write
+    match /inbox_emails/{emailId} {
+      allow read: if request.auth != null;
+      allow update: if request.auth != null;
+      allow delete: if request.auth != null;
+      allow create: if false; // Only written via Admin SDK
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

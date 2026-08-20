@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plago Corporation - Servicios y Precios</title>
+  <style>
+    @page { margin: 1cm; size: A4; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a1a; line-height: 1.5; }
+    
+    .header { background: #0a0a0a; color: white; padding: 30px 40px; text-align: center; }
+    .header h1 { font-size: 28px; letter-spacing: 2px; margin-bottom: 5px; }
+    .header h1 span { color: #ff0033; }
+    .header p { color: #888; font-size: 12px; }
+    
+    .section { padding: 25px 40px; }
+    .section-title { font-size: 18px; font-weight: 700; color: #ff0033; border-bottom: 2px solid #ff0033; padding-bottom: 8px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+    
+    .services { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .service { border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; }
+    .service-name { font-size: 14px; font-weight: 700; color: #0a0a0a; margin-bottom: 5px; }
+    .service-price { font-size: 20px; font-weight: 800; color: #ff0033; }
+    .service-period { font-size: 10px; color: #666; }
+    .service-desc { font-size: 11px; color: #555; margin-top: 8px; }
+    
+    .combos { background: #f8f8f8; padding: 25px 40px; }
+    .combo { border: 2px solid #ff0033; border-radius: 10px; padding: 20px; margin-bottom: 15px; background: white; }
+    .combo-name { font-size: 16px; font-weight: 800; color: #0a0a0a; }
+    .combo-price { font-size: 24px; font-weight: 800; color: #ff0033; margin: 5px 0; }
+    .combo-old { font-size: 14px; color: #999; text-decoration: line-through; }
+    .combo-includes { font-size: 12px; color: #333; margin-top: 10px; }
+    .combo-includes li { margin-bottom: 4px; }
+    .combo-badge { background: #ff0033; color: white; font-size: 10px; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 8px; }
+    
+    .payment { padding: 25px 40px; }
+    .payment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .payment-box { border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; }
+    .payment-box h4 { font-size: 14px; color: #0a0a0a; margin-bottom: 10px; }
+    .payment-box ul { font-size: 12px; color: #555; }
+    .payment-box li { margin-bottom: 5px; }
+    
+    .footer { background: #0a0a0a; color: white; padding: 20px 40px; text-align: center; }
+    .footer p { font-size: 11px; color: #888; }
+    .footer .cta { font-size: 14px; color: #ff0033; font-weight: 700; margin-top: 10px; }
+    
+    .note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 15px; margin: 15px 40px; font-size: 11px; color: #856404; }
+    
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .section, .combos, .payment { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>PLAGO <span>CORP.</span></h1>
+  <p>Estrategia, Diseño y Tecnología para Marcas que Quieren Crecer</p>
+  <p style="margin-top: 5px;">plagocorpco.web.app | Bogotá, Colombia</p>
+</div>
+
+<div class="section">
+  <div class="section-title">Servicios Individuales</div>
+  <div class="services">
+    <div class="service">
+      <div class="service-name">Branding e Identidad</div>
+      <div class="service-price">$800.000</div>
+      <div class="service-period">COP único</div>
+      <div class="service-desc">Logo, paleta, tipografías, manual de marca. 3 rutas conceptuales.</div>
+    </div>
+    <div class="service">
+      <div class="service-name">Landing Page</div>
+      <div class="service-price">$500.000</div>
+      <div class="service-period">COP único · Incluye hosting 1er año</div>
+      <div class="service-desc">Página de aterrizaje profesional con formulario y SEO básico.</div>
+    </div>
+    <div class="service">
+      <div class="service-name">Sitio Corporativo</div>
+      <div class="service-price">$4.000.000</div>
+      <div class="service-period">COP único · Incluye hosting 1er año</div>
+      <div class="service-desc">Hasta 8 secciones, blog, SEO técnico, panel de contenidos.</div>
+    </div>
+    <div class="service">
+      <div class="service-name">SEO Local</div>
+      <div class="service-price">$650.000</div>
+      <div class="service-period">COP / mes</div>
+      <div class="service-desc">Aparecer en Google Maps y búsquedas locales. Google Business Profile.</div>
+    </div>
+    <div class="service">
+      <div class="service-name">Publicidad Google y Meta</div>
+      <div class="service-price">$900.000</div>
+      <div class="service-period">COP / mes · Gestión de pauta</div>
+      <div class="service-desc">Campañas en Google Ads y Meta Ads con medición de conversiones.</div>
+    </div>
+    <div class="service">
+      <div class="service-name">Contenido y Producción</div>
+      <div class="service-price">$900.000</div>
+      <div class="service-period">COP / mes</div>
+      <div class="service-desc">Piezas gráficas, video corto, fotografía, copywriting.</div>
+    </div>
+    <div class="service">
+      <div class="service-name">Estrategia Digital</div>
+      <div class="service-price">$1.200.000</div>
+      <div class="service-period">COP / mes</div>
+      <div class="service-desc">Auditoría, estrategia, pauta y reporte mensual.</div>
+    </div>
+    <div class="service">
+      <div class="service-name">Automatización WhatsApp</div>
+      <div class="service-price">$1.200.000</div>
+      <div class="service-period">COP único</div>
+      <div class="service-desc">WhatsApp Business, flujos automáticos, integración CRM.</div>
+    </div>
+  </div>
+</div>
+
+<div class="combos">
+  <div class="section-title">Combos Especiales</div>
+  
+  <div class="combo">
+    <div class="combo-badge">MÁS VENDIDO</div>
+    <div class="combo-name">Combo Arranque Digital</div>
+    <div class="combo-old">$1.300.000</div>
+    <div class="combo-price">$800.000</div>
+    <div class="combo-includes">
+      <strong>Incluye:</strong>
+      <ul>
+        <li>Landing page profesional</li>
+        <li>Logo + identidad básica</li>
+        <li>Dominio 1er año</li>
+        <li>Hosting 1er año</li>
+        <li>Formulario de contacto</li>
+        <li>SEO básico</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="combo">
+    <div class="combo-name">Combo Presencia Completa</div>
+    <div class="combo-old">$2.200.000</div>
+    <div class="combo-price">$1.500.000</div>
+    <div class="combo-includes">
+      <strong>Incluye:</strong>
+      <ul>
+        <li>Landing page profesional</li>
+        <li>Logo + identidad completa</li>
+        <li>3 meses de contenido para redes</li>
+        <li>Configuración de redes sociales</li>
+        <li>Dominio + hosting 1er año</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="combo">
+    <div class="combo-name">Combo Corporativo</div>
+    <div class="combo-old">$5.800.000</div>
+    <div class="combo-price">$4.500.000</div>
+    <div class="combo-includes">
+      <strong>Incluye:</strong>
+      <ul>
+        <li>Sitio corporativo (hasta 8 secciones)</li>
+        <li>Branding completo</li>
+        <li>Blog integrado</li>
+        <li>SEO técnico completo</li>
+        <li>Dominio + hosting 1er año</li>
+        <li>Capacitación al equipo</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="payment">
+  <div class="section-title">Formas de Pago</div>
+  <div class="payment-grid">
+    <div class="payment-box">
+      <h4>Pago de Contado</h4>
+      <ul>
+        <li>10% de descuento al pagar al contado</li>
+        <li>Acepto: Nequi, Daviplata, Bancolombia</li>
+        <li>Transferencia bancaria</li>
+        <li>Datáfono (presencial)</li>
+      </ul>
+    </div>
+    <div class="payment-box">
+      <h4>Pago por Cuotas</h4>
+      <ul>
+        <li>Hasta 6 cuotas sin interés</li>
+        <li>50% al iniciar + 50% al entregar</li>
+        <li>O 3 cuotas mensuales</li>
+        <li>Contrato formal incluido</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="note">
+  <strong>Nota:</strong> Los precios de hosting incluyen el primer año. Después de ese año, el cliente renueva directamente con el proveedor (~$100.000 - $150.000/año).
+</div>
+
+<div class="footer">
+  <p>DAVID JAIMES — CEO & Fundador</p>
+  <p class="cta">WhatsApp: +57 XXX XXX XXXX</p>
+  <p>david@plago.co | plagocorpco.web.app</p>
+  <p style="margin-top: 10px; font-size: 10px; color: #666;">Precios en COP · Vigencia: Julio 2026 · IVA no incluido</p>
+</div>
+
+</body>
+</html>
